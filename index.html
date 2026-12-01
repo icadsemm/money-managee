@@ -64,6 +64,9 @@ textarea.in.tw{width:100%;min-width:0;box-sizing:border-box;min-height:0;overflo
 :root:root:root:root:root:root:root .panel.alloc .al-sub .al-bb .btn.x{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%!important}
 
 .snrem{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:12px 14px;border-radius:16px;border:1px solid}
+.snrem-ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;border:1px solid}
+.snrem.due .snrem-ic{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.snrem.ok .snrem-ic{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .snrem>div{display:flex;flex-direction:column;gap:4px;min-width:0}
 .snrem b{font-size:14px}.snrem small{font-size:12px;line-height:1.45;color:var(--mute)}
 .snrem .btn{align-self:flex-start;margin-top:6px}
@@ -2528,13 +2531,14 @@ const chev='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap
 
 /* ---------- views ---------- */
 const monthEnd=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-n.getDate()<3};
+const SNIC={warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ok:'<path d="M5 12.5l4.500 4.500L19 7.500"/>'};
 function snapNote(){
   const h=state.saving.history,cur=nowYm(),pv=addYm(cur,-1),has=ym=>h.some(x=>x.ym===ym&&(+x.nilai>0||+x.modal>0));
-  const box=(cls,ic,t,sub,btn='')=>`<div class="snrem ${cls}" role="status"><span class="snrem-ic" aria-hidden="true">${ic}</span><div><b>${t}</b><small>${sub}</small>${btn}</div></div>`;
-  if(h.length&&!has(pv))return box('due','⚠️',`<span>Snapshot</span> ${ymLab(pv)} <span>belum disimpan</span>`,'Butang ni guna angka akaun semasa. Kalau angka dah berubah, betulkan dalam senarai bawah.',`<button type="button" class="btn" data-act="snap" data-ym="${pv}"><span>Simpan untuk</span> ${ymLab(pv)}</button>`);
-  if(!has(cur)&&monthEnd())return box('due','⏰',`<span>Snapshot</span> ${ymLab(cur)} <span>belum disimpan</span>`,'Hujung bulan dah sampai. Jangan lupa simpan.');
-  if(has(cur))return box('ok','✅',`<span>Snapshot</span> ${ymLab(cur)} <span>dah disimpan</span>`,'Kalau angka berubah, tekan butang simpan sekali lagi untuk kemas kini.');
-  if(has(pv))return box('ok','✅',`<span>Snapshot</span> ${ymLab(pv)} <span>dah disimpan</span>`,`<span>Snapshot seterusnya:</span> ${ymLab(cur)}, <span>simpan pada hujung bulan.</span>`);
+  const box=(cls,ic,t,sub,btn='')=>`<div class="snrem ${cls}" role="status"><span class="snrem-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${SNIC[ic]}</svg></span><div><b>${t}</b><small>${sub}</small>${btn}</div></div>`;
+  if(h.length&&!has(pv))return box('due','warn',`<span>Snapshot</span> ${ymLab(pv)} <span>belum disimpan</span>`,'Butang ni guna angka akaun semasa. Kalau angka dah berubah, betulkan dalam senarai bawah.',`<button type="button" class="btn" data-act="snap" data-ym="${pv}"><span>Simpan untuk</span> ${ymLab(pv)}</button>`);
+  if(!has(cur)&&monthEnd())return box('due','time',`<span>Snapshot</span> ${ymLab(cur)} <span>belum disimpan</span>`,'Hujung bulan dah sampai. Jangan lupa simpan.');
+  if(has(cur))return box('ok','ok',`<span>Snapshot</span> ${ymLab(cur)} <span>dah disimpan</span>`,'Kalau angka berubah, tekan butang simpan sekali lagi untuk kemas kini.');
+  if(has(pv))return box('ok','ok',`<span>Snapshot</span> ${ymLab(pv)} <span>dah disimpan</span>`,`<span>Snapshot seterusnya:</span> ${ymLab(cur)}, <span>simpan pada hujung bulan.</span>`);
   return '';
 }
 function nwFmt(n){const a=Math.abs(n);return 'RM'+(a>=1e6?(n/1e6).toFixed(2)+'J':a>=1e3?(n/1e3).toFixed(a>=1e5?0:1)+'K':Math.round(n))}
@@ -5165,6 +5169,9 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+ {id:'2026-12-02-b',d:'2026-12-02',
+  ms:['Peringatan snapshot (Sejarah modal vs nilai): emoji diganti dengan ikon garis dalam kotak kecil, sama gaya dengan app'],
+  en:['Snapshot reminder (capital vs value history): emoji replaced with line icons in a small tile, matching the app style']},
  {id:'2026-12-02-a',d:'2026-12-02',
   ms:['Graf Trend aset kini hanya tunjuk bulan yang dah disimpan snapshot (bulan semasa tak masuk sendiri lagi)','Sejarah modal vs nilai: ada peringatan kalau snapshot belum disimpan, dengan butang simpan untuk bulan lepas','Butang Simpan snapshot minta tekan dua kali kalau belum 3 hari terakhir bulan'],
   en:['Asset trend chart now shows only months with a saved snapshot (the current month is no longer added by itself)','Capital vs value history: a reminder when a snapshot is not saved, with a button to save last month','Save snapshot asks for a second tap unless it is the last 3 days of the month']},
