@@ -3181,7 +3181,7 @@ function bilPlus(P,o){
       st=c.done?'Langsai 🎉':c.k<1?`Belum mula · bermula ${ymL(c.st)}`:'';
       if(!st&&c.late>0)stat=`<p class="am-late">⚠ ${c.late} bulan lewat bayar</p>`;
       hero=`<div class="am-hero"><div class="am-amt"><b>${rm(c.amt)}</b><span>sebulan</span></div><div class="am-meta"><b>${c.paidN} / ${c.n}</b><span>bulan dibayar</span></div></div>`;
-      seg=`<div><div class="am-seg" role="img" aria-label="Status bayar ikut bulan">${c.ms.map((m,j)=>{const sd=!m.ok&&Array.isArray(x.sv)&&x.sv.indexOf(m.y)>=0,cl=m.ok?'on':(sd?'sv':(c.st+j<cur?'late':(c.st+j===cur?'now':'')));return m.ok?`<i class="${cl}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></i>`:`<button type="button" class="am-sg ${cl}" data-act="plsave" data-k="${K}" data-m="${m.y}" aria-pressed="${sd}" aria-label="Duit dah simpan ${ymL(c.st+j)}">${sd?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>':''}</button>`}).join('')}</div><div class="am-range"><span>${ymL(c.st)}</span><span>${c.end}</span></div>${c.paidN<c.n?`<p class="am-sghint">${c.ms.some(m=>!m.ok&&Array.isArray(x.sv)&&x.sv.indexOf(m.y)>=0)?'Kotak bertick = duit bulan tu dah simpan':'Tekan kotak bulan untuk tanda duit dah simpan'}</p>`:''}</div>`;
+      seg=`<div><div class="am-seg" role="img" aria-label="Status bayar ikut bulan">${c.ms.map((m,j)=>{const sd=!m.ok&&Array.isArray(x.sv)&&x.sv.indexOf(m.y)>=0,cl=m.ok?'on':(sd?'sv':(c.st+j<cur?'late':(c.st+j===cur?'now':''))),inner=`<span class="am-bar"></span><span class="am-dot">${m.ok||sd?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>':''}</span>`;return m.ok?`<div class="am-sg ${cl}">${inner}</div>`:`<button type="button" class="am-sg ${cl}" data-act="plsave" data-k="${K}" data-m="${m.y}" aria-pressed="${sd}" aria-label="Duit dah simpan ${ymL(c.st+j)}">${inner}</button>`}).join('')}</div><div class="am-range"><span>${ymL(c.st)}</span><span>${c.end}</span></div>${c.paidN<c.n?`<p class="am-sghint">${c.ms.some(m=>!m.ok&&Array.isArray(x.sv)&&x.sv.indexOf(m.y)>=0)?'Bulatan bercahaya = duit bulan tu dah simpan':'Tekan bulatan bulan untuk tanda duit dah simpan'}</p>`:''}</div>`;
       facts=`<div class="am-facts"><div><span>Baki</span><b>${rm(c.left)}</b></div><div><span>Caj</span><b>${c.rate>0?rm(c.charge):'Tiada'}</b></div><div><span>Jumlah akhir</span><b>${rm(c.total)}</b></div></div>`;
       pay=c.act&&!c.done||c.act&&c.done&&c.paidNow?`<button type="button" class="am-pay${c.paidNow?' on':''}" data-act="plpay" data-k="${K}" data-m="${c.curY}" aria-pressed="${c.paidNow}"><span class="am-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="am-pt"><b>${c.paidNow?'Dah bayar':'Tanda dah bayar'}</b><small>${c.paidNow?'Dah masuk Jumlah guna · tekan untuk batalkan':'Bulan ni · '+ymL(cur)}</small></span><em>${rm(c.amt)}</em></button>`:'';
     }
@@ -5179,8 +5179,8 @@ document.addEventListener('click',function(e){
 (function(){
 var CHANGELOG=[
  {id:'2026-12-19-a',d:'2026-12-19',
-  ms:['Tab Bil, Ansuran: kotak bulan di jalur status kini boleh ditekan untuk tanda Duit dah simpan (tick), termasuk bulan akan datang. Kotak dah bayar pun ada tick','Kalau bulan semasa ditick, jumlahnya terus masuk Jumlah guna. Bulan dibayar kekal ikut bayaran sebenar','Tick simpan kekal pada bulannya. Bila tanda Dah bayar, jumlah tak dikira dua kali'],
-  en:['Bills tab, Installments: month boxes in the status strip can now be tapped to mark Funds saved (tick), including upcoming months. Paid boxes show a tick too','Ticking the current month counts its amount into Used right away. Months paid still follows actual payments','The tick stays on its month. Marking Paid does not double count']},
+  ms:['Tab Bil, Ansuran: kotak bulan di jalur status kini boleh ditekan untuk tanda Duit dah simpan (tick), termasuk bulan akan datang. Tiap bulan ada bulatan tick: hijau penuh bila dah bayar, bercahaya bila dah simpan','Kalau bulan semasa ditick, jumlahnya terus masuk Jumlah guna. Bulan dibayar kekal ikut bayaran sebenar','Tick simpan kekal pada bulannya. Bila tanda Dah bayar, jumlah tak dikira dua kali'],
+  en:['Bills tab, Installments: month boxes in the status strip can now be tapped to mark Funds saved (tick), including upcoming months. Each month has a tick circle: solid when paid, glowing when saved','Ticking the current month counts its amount into Used right away. Months paid still follows actual payments','The tick stays on its month. Marking Paid does not double count']},
  {id:'2026-12-02-c',d:'2026-12-02',
   ms:['Graf Trend aset tunjuk semula angka akaun terkini: selagi snapshot bulan semasa belum disimpan, ia berlabel Semasa dengan garis putus-putus dan titik kosong','Lepas snapshot disimpan, ia jadi garis penuh berlabel bulan dan ikut angka snapshot'],
   en:['Asset trend chart shows current account figures again: until this month has a saved snapshot, they appear as Current with a dashed line and a hollow dot','Once saved, it becomes a solid line labelled with the month and follows the snapshot figures']},
@@ -6512,15 +6512,23 @@ sch()})();
  .am-sv.on{border-style:solid!important;border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important;background:color-mix(in srgb,var(--accent) 10%,transparent)!important}
  .am-sv.on .am-chk{background:var(--accent)!important}
  .am-sv.on .am-chk svg{opacity:1!important}
- .am-seg.am-seg,.am-seg{gap:5px!important}
- .am-seg i,.am-seg .am-sg{height:22px!important;border-radius:7px!important;display:grid!important;place-items:center;padding:0!important;min-width:0;flex:1}
- .am-seg svg{width:13px;height:13px;fill:none;stroke:var(--accent-ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
- .am-seg .am-sg{border:1px dashed color-mix(in srgb,var(--mute) 45%,transparent)!important;background:transparent!important;box-shadow:none!important;cursor:pointer}
- .am-seg .am-sg.now{border-color:color-mix(in srgb,var(--accent) 60%,transparent)!important}
- .am-seg .am-sg.late{border-color:var(--bad)!important}
- .am-seg .am-sg.sv{border:1.5px solid var(--accent)!important;background:color-mix(in srgb,var(--accent) 14%,transparent)!important}
- .am-seg .am-sg.sv svg{stroke:var(--accent)}
- .am-sghint{margin:6px 0 0;font-size:11px;font-weight:600;color:var(--mute)}
+ .am-seg{gap:6px!important;align-items:flex-start}
+ .am-seg .am-sg{flex:1;min-width:0;display:flex!important;flex-direction:column;align-items:center;gap:7px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font:inherit;color:inherit;height:auto!important}
+ .am-seg button.am-sg{cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .am-seg .am-sg:active .am-dot{transform:scale(.88)}
+ .am-seg .am-bar{display:block;width:100%;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+ .am-seg .on .am-bar{background:var(--accent)}
+ .am-seg .now .am-bar{background:color-mix(in srgb,var(--accent) 38%,transparent)}
+ .am-seg .late .am-bar{background:var(--bad)}
+ .am-seg .sv .am-bar{background:color-mix(in srgb,var(--accent) 55%,transparent)}
+ .am-seg .am-dot{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:1.5px dashed color-mix(in srgb,var(--mute) 55%,transparent);transition:transform .12s ease,background .15s ease,box-shadow .15s ease}
+ .am-seg .am-dot svg{width:12px;height:12px;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+ .am-seg .on .am-dot{border:0;background:var(--accent)}
+ .am-seg .on .am-dot svg{stroke:var(--accent-ink)}
+ .am-seg .sv .am-dot{border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent),0 0 12px color-mix(in srgb,var(--accent) 35%,transparent)}
+ .am-seg .sv .am-dot svg{stroke:var(--accent)}
+ .am-seg .late .am-dot{border-color:var(--bad)}
+ .am-sghint{margin:8px 0 0;font-size:11px;font-weight:600;color:var(--mute)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .am-late{margin:0;font-size:12px;font-weight:700;color:var(--bad)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .am-st{margin:0;font-size:12.5px;font-weight:600;color:var(--accent)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .am-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:12px}
