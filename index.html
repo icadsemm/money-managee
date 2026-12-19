@@ -3161,14 +3161,14 @@ const planCalc=(x,cur)=>{
   const mc=Math.floor(totC/n+1e-6),amt=mc/100,total=Math.round(totC)/100,charge=Math.round(totC-pc)/100;
   let pd=Array.isArray(x.paid)?x.paid:[];const cy=ymS(cur);if(pd.some(y=>y>cy)){pd=pd.filter(y=>y<=cy);x.paid=pd}const ms=[];let paidN=0;
   for(let i=0;i<n;i++){const y=ymS(st+i),ok=pd.indexOf(y)>=0;if(ok)paidN++;ms.push({y,ok})}
-  const k=cur-st+1,act=k>=1&&k<=n,paidNow=act&&pd.indexOf(ymS(cur))>=0;
+  const k=cur-st+1,act=k>=1&&k<=n,paidNow=act&&pd.indexOf(ymS(cur))>=0,svNow=act&&!paidNow&&Array.isArray(x.sv)&&x.sv.indexOf(ymS(cur))>=0;
   let late=0;for(let i=0;i<n&&i<k-1;i++)if(!ms[i].ok)late++;
   const left=mc*(n-paidN)/100;
-  return {ok:true,price,rate,amt,n,k,st,total,charge,act,paidN,paidNow,late,ms,done:paidN>=n,curY:ymS(cur),now:(act&&!paidNow)?amt:0,left,prog:clamp(paidN/n),end:ymL(st+n-1)};
+  return {ok:true,price,rate,amt,n,k,st,total,charge,act,paidN,paidNow,late,ms,done:paidN>=n,curY:ymS(cur),svNow,now:(act&&!paidNow&&!svNow)?amt:0,left,prog:clamp(paidN/n),end:ymL(st+n-1)};
 };
-function plPaid(o){const cur=ymN(o.month||nowYm());return (o.plans||[]).reduce((a,x)=>{const c=planCalc(x,cur!=null?cur:ymN(nowYm()));return c.ok&&c.paidNow?a+c.amt:a},0)}
+function plPaid(o){const cur=ymN(o.month||nowYm());return (o.plans||[]).reduce((a,x)=>{const c=planCalc(x,cur!=null?cur:ymN(nowYm()));return c.ok&&(c.paidNow||c.svNow)?a+c.amt:a},0)}
 function plPend(o){const cur=ymN(o.month||nowYm());return (o.plans||[]).reduce((a,x)=>{const c=planCalc(x,cur!=null?cur:ymN(nowYm()));return c.ok?a+c.now:a},0)}
-const planSum=(o,cur)=>(o.plans||[]).reduce((a,x)=>{const c=planCalc(x,cur);return c.ok?{now:a.now+c.now,left:a.left+c.left}:a},{now:0,left:0});
+const planSum=(o,cur)=>(o.plans||[]).reduce((a,x)=>{const c=planCalc(x,cur);return c.ok?{now:a.now+c.now,left:a.left+c.left,sv:a.sv+(c.svNow?1:0)}:a},{now:0,left:0,sv:0});
 function bilPlus(P,o){
   const ym=o.month||nowYm(),cur=ymN(ym)!=null?ymN(ym):ymN(nowYm());
   const di=dueInfo(o.due,o.month),dueSet=o.due!==''&&o.due!=null&&+o.due!==0;
@@ -3176,7 +3176,7 @@ function bilPlus(P,o){
   const T=planSum(o,cur);
   const cards=(o.plans||[]).map((x,i)=>{
     const c=planCalc(x,cur),K=`${P}.plans.${i}`;
-    let st='Isi jumlah beli dan berapa bulan',hero='',seg='',facts='',pay='',stat='';
+    let st='Isi jumlah beli dan berapa bulan',hero='',seg='',facts='',pay='',stat='',sv='';
     if(c.ok){
       st=c.done?'Langsai 🎉':c.k<1?`Belum mula · bermula ${ymL(c.st)}`:'';
       if(!st&&c.late>0)stat=`<p class="am-late">⚠ ${c.late} bulan lewat bayar</p>`;
@@ -3185,11 +3185,12 @@ function bilPlus(P,o){
       facts=`<div class="am-facts"><div><span>Baki</span><b>${rm(c.left)}</b></div><div><span>Caj</span><b>${c.rate>0?rm(c.charge):'Tiada'}</b></div><div><span>Jumlah akhir</span><b>${rm(c.total)}</b></div></div>`;
       pay=c.act&&!c.done||c.act&&c.done&&c.paidNow?`<button type="button" class="am-pay${c.paidNow?' on':''}" data-act="plpay" data-k="${K}" data-m="${c.curY}" aria-pressed="${c.paidNow}"><span class="am-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="am-pt"><b>${c.paidNow?'Dah bayar':'Tanda dah bayar'}</b><small>${c.paidNow?'Dah masuk Jumlah guna · tekan untuk batalkan':'Bulan ni · '+ymL(cur)}</small></span><em>${rm(c.amt)}</em></button>`:'';
     }
+    if(c.ok&&c.act&&!c.paidNow){const svOn=Array.isArray(x.sv)&&x.sv.indexOf(c.curY)>=0;sv=`<button type="button" class="am-sv${svOn?' on':''}" data-act="plsave" data-k="${K}" data-m="${c.curY}" aria-pressed="${svOn}"><span class="am-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="am-pt"><b>${svOn?'Duit dah simpan':'Duit dah simpan?'}</b><small>${svOn?'Dah masuk Jumlah guna · tanda dah bayar bila dah bayar sebenar':'Tekan kalau duit ansuran bulan ni dah diketepikan'}</small></span></button>`}
     const priceV=(+x.price>0)?x.price:((+x.amt>0&&+x.months>0)?+(x.amt*Math.round(x.months)).toFixed(2):x.price);
     return `<div class="am"><div class="am-top">${inT(K+'.name',x.name,'Nama barang','Nama barang')}${del(P+'.plans',i,x.name||'ansuran')}</div>
-      ${hero}${seg}${facts}${pay}${stat}${st?`<p class="am-st">${st}</p>`:''}
+      ${hero}${seg}${facts}${pay}${sv}${stat}${st?`<p class="am-st">${st}</p>`:''}
       <div class="am-fields"><label class="lab">Jumlah beli (RM)${inN(K+'.price',priceV,'Jumlah beli')}</label><label class="lab">Berapa bulan${inN(K+'.months',x.months,'Berapa bulan','0')}</label><label class="lab">Caj sebulan (%)${inN(K+'.rate',x.rate,'Caj sebulan (%)','0')}</label><label class="lab">Mula bulan<input class="in t" type="month" data-k="${K}.start" data-t="d" value="${esc(x.start||ym)}" aria-label="Mula bulan"></label></div></div>`}).join('');
-  const sum=(o.plans||[]).length?`<div class="am-sum"><div><span>Bayar bulan ni</span><b>${T.now>0?rm(T.now):'Dah bayar ✓'}</b></div><div><span>Baki ansuran</span><b>${rm(T.left)}</b></div></div>`:'';
+  const sum=(o.plans||[]).length?`<div class="am-sum"><div><span>Bayar bulan ni</span><b>${T.now>0?rm(T.now):(T.sv>0?'Dah simpan ✓':'Dah bayar ✓')}</b></div><div><span>Baki ansuran</span><b>${rm(T.left)}</b></div></div>`:'';
   const pl=`<section class="panel am-panel"><div class="sec-h">${head('Ansuran')}${add(P+'.plans','Ansuran')}</div>${sum}<div class="list am-list">${cards||'<p class="empty">Tiada ansuran.</p>'}</div></section>`;
   return pl;
 }
@@ -4074,6 +4075,8 @@ document.addEventListener('click',e=>{
   if(act==='cur'){const a=state.saving.accounts[+b.dataset.i];if(a&&(a.cur||'MYR')!==b.dataset.v){a.cur=b.dataset.v;touch('saving');later()}return}
   if(act==='dvr'){dvRange=b.dataset.v;try{localStorage.setItem('dvRange',dvRange)}catch(x){}later();return}
   if(act.indexOf('pin-')===0){pinAct(act);return}
+  if(act==='plsave'){const K=b.dataset.k,m=b.dataset.m,ix=+K.split('.').pop(),[doc,arr]=getArr(K.replace(/\.\d+$/,'')),x=arr[ix];if(!x||!m)return;
+    const L=Array.isArray(x.sv)?x.sv.slice():[],at=L.indexOf(m);if(at>=0)L.splice(at,1);else L.push(m);x.sv=L.sort();touch(doc);later();return}
   if(act==='plpay'){const K=b.dataset.k,m=b.dataset.m,ix=+K.split('.').pop(),[doc,arr]=getArr(K.replace(/\.\d+$/,'')),x=arr[ix];if(!x||!m)return;
     const L=Array.isArray(x.paid)?x.paid.slice():[],at=L.indexOf(m);if(at>=0)L.splice(at,1);else L.push(m);x.paid=L.sort();touch(doc);later();return}
   if(act==='newmonth'){
@@ -5176,6 +5179,9 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+ {id:'2026-12-19-a',d:'2026-12-19',
+  ms:['Tab Bil, Ansuran: butang baru Duit dah simpan di tiap kad, tekan bila duit ansuran bulan tu dah diketepikan tapi belum dibayar','Jumlah ansuran bulan tu terus masuk Jumlah guna dan baki kotak berkurang. Bulan dibayar kekal ikut bayaran sebenar','Tanda dah simpan dicatat ikut bulan, jadi bulan depan kosong semula. Bila tanda Dah bayar, jumlah tak dikira dua kali'],
+  en:['Bills tab, Installments: new Funds saved button on each card, tap when this month\'s installment money is set aside but not yet paid','That month\'s amount counts into Used right away and the box balance drops. Months paid still follows actual payments','The saved mark is stored per month, so it resets next month. Marking Paid does not double count']},
  {id:'2026-12-02-c',d:'2026-12-02',
   ms:['Graf Trend aset tunjuk semula angka akaun terkini: selagi snapshot bulan semasa belum disimpan, ia berlabel Semasa dengan garis putus-putus dan titik kosong','Lepas snapshot disimpan, ia jadi garis penuh berlabel bulan dan ikut angka snapshot'],
   en:['Asset trend chart shows current account figures again: until this month has a saved snapshot, they appear as Current with a dashed line and a hollow dot','Once saved, it becomes a solid line labelled with the month and follows the snapshot figures']},
@@ -6500,6 +6506,13 @@ sch()})();
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .am-pay.on{background:color-mix(in srgb,var(--accent) 12%,transparent)!important;border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .am-pay.on .am-chk{background:var(--accent)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .am-pay.on .am-chk svg{opacity:1}
+ .am-sv{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:9px 14px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--mute) 55%,transparent)!important;background:transparent!important;box-shadow:none!important;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+ .am-sv:active{transform:scale(.98)}
+ .am-sv .am-chk{width:22px;height:22px;border-color:var(--mute)}
+ .am-sv .am-pt b{font-size:13px}
+ .am-sv.on{border-style:solid!important;border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important;background:color-mix(in srgb,var(--accent) 10%,transparent)!important}
+ .am-sv.on .am-chk{background:var(--accent)!important}
+ .am-sv.on .am-chk svg{opacity:1!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .am-late{margin:0;font-size:12px;font-weight:700;color:var(--bad)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .am-st{margin:0;font-size:12.5px;font-weight:600;color:var(--accent)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .am-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:12px}
