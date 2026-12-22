@@ -2395,8 +2395,7 @@ const DOCS=['saving','delivery','komitmen','spaylater','advance','belanja','cust
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sum=(a,f)=>a.reduce((t,x)=>t+(Number(f(x))||0),0);
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-let hideRM=false;try{hideRM=localStorage.getItem('mm-hide')==='1'}catch(e){}
-document.documentElement.classList.toggle('hm',hideRM);
+let hidePref=false,hideRM=false;try{hidePref=localStorage.getItem('mm-hide')==='1'}catch(e){} /* sorok hanya di Ringkasan: hideRM diset dalam render() */
 const rm=(n,d=2)=>{if(hideRM)return 'RM••••';n=Number(n)||0;return (n<0?'-':'')+'RM'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const pc=(x,d=0)=>(x*100).toFixed(d)+'%';
 const pad=n=>String(n).padStart(2,'0');
@@ -2944,7 +2943,7 @@ function accHist(x){
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('[data-ah]');if(!r)return;const w=r.closest('.ahw'),d=r.dataset,l=w.querySelector('.ahl'),c=w.querySelector('.ahd'),o=w.querySelector('.ahi');
   l.setAttribute('x1',d.x);l.setAttribute('x2',d.x);c.setAttribute('cx',d.x);c.setAttribute('cy',d.yn);l.setAttribute('visibility','visible');c.setAttribute('visibility','visible');
   o.textContent='';const a=document.createElement('div'),b=document.createElement('div'),em=document.createElement('em');a.textContent=d.t+' · Nilai '+d.n;a.style.cssText='font-weight:700;color:var(--ink)';b.textContent='Modal '+d.m+' · ';em.textContent=d.d;em.className=d.c;em.style.fontStyle='normal';b.appendChild(em);o.append(a,b)});
-document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[data-eye]')))return;hideRM=!hideRM;if(hideRM)dustRM();try{localStorage.setItem('mm-hide',hideRM?'1':'0')}catch(x){}document.documentElement.classList.toggle('hm',hideRM);render()});
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[data-eye]')))return;hidePref=!hidePref;if(hidePref)dustRM();try{localStorage.setItem('mm-hide',hidePref?'1':'0')}catch(x){}render()});
 /* nombor RM hancur jadi debu bila disorok */
 function dustRM(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -3801,6 +3800,7 @@ function render(){
   if(popKey){blQ='';blCat=''}
   syncTabs();navCustom();
   const tab=curTab();
+  hideRM=hidePref&&tab==='ringkasan';document.documentElement.classList.toggle('hm',hideRM);
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   {const bx=document.querySelector('.tabs>div'),ac=bx&&bx.querySelector('a[aria-current]');if(ac&&bx.scrollWidth>bx.clientWidth)bx.scrollTo({left:ac.offsetLeft-(bx.clientWidth-ac.offsetWidth)/2,behavior:'smooth'})}
   let html='';
@@ -5233,6 +5233,9 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-22-sorok-ringkasan',d:'2026-12-22',
+  ms:['Butang mata kini sorok angka di tab Ringkasan sahaja','Tab lain seperti Bil tetap tunjuk angka macam biasa'],
+  en:['The eye button now hides amounts on the Summary tab only','Other tabs such as Bills show amounts as usual']},
 {id:'2026-12-22-debu-angka-sahaja',d:'2026-12-22',
   ms:['Animasi debu kini kena pada angka sahaja, tulisan RM kekal'],
   en:['The dust animation now affects only the numbers; RM stays put']},
