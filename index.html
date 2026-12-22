@@ -4059,9 +4059,14 @@ document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.datase
       const t=e.target;if(!isF(t))return;
       clearTimeout(kt);if(!inOv(t))document.body.classList.add('kbd');run(t);
     });
-    document.addEventListener('focusout',()=>{
-      
-    });
+    /* buang ruang kosong bila dah habis menaip atau keyboard ditutup */
+    const clr=()=>document.body.classList.remove('kbd');
+    document.addEventListener('focusout',()=>{clearTimeout(kt);kt=setTimeout(()=>{const a=document.activeElement;if(!isF(a)||inOv(a))clr()},350)});
+    if(window.visualViewport){let full=visualViewport.height,wd=visualViewport.width,up=false;
+      visualViewport.addEventListener('resize',()=>{const h=visualViewport.height,w=visualViewport.width;
+        if(Math.abs(w-wd)>1){wd=w;full=h;up=false;return}
+        if(h>full)full=h;
+        if(h<full-150)up=true;else if(up){up=false;clr()}});}
     window.addEventListener('hashchange',()=>document.body.classList.remove('kbd'));
     if(window.visualViewport)visualViewport.addEventListener('resize',()=>{const a=document.activeElement;if(isF(a))run(a)});
   })();
@@ -5236,6 +5241,9 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-22-ruang-kosong',d:'2026-12-22',
+  ms:['Betulkan ruang kosong besar di bawah skrin selepas menaip'],
+  en:['Fixed the large blank space at the bottom of the screen after typing']},
 {id:'2026-12-22-mata-selari',d:'2026-12-22',
   ms:['Ikon mata diselaraskan supaya sebaris dan seimbang dengan tulisan Jumlah aset'],
   en:['Eye icon aligned and balanced with the Total assets label']},
