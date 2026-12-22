@@ -2913,6 +2913,20 @@ var svSel=null,svX=null,svAnim=false,monAll=false,dvAll=false,accOpen={},gOpen={
   document.addEventListener('dragstart',function(e){if(e.target.closest&&e.target.closest(sel))e.preventDefault()});
 })();
 const accIsOpen=(i,x)=>accOpen[i]!==undefined?accOpen[i]:false;
+/* sejarah modal vs nilai setiap akaun */
+function accHist(x){
+  const cur=x.cur||'MYR';
+  const p=(state.saving.history||[]).map(h=>{const a=x.id&&(h.acc||[]).find(z=>z.id===x.id&&z.cur===cur);return a&&(a.m>0||a.n>0)?{ym:h.ym,m:a.m,n:a.n}:null}).filter(Boolean).sort((a,b)=>a.ym<b.ym?-1:1).slice(-12);
+  if(!p.length)return '<p class="hint">Belum ada sejarah akaun ni. Tekan <b>Simpan snapshot</b> kat bawah.</p>';
+  const W=320,H=130,L=8,T=10,B=20,all=p.flatMap(q=>[q.m,q.n]);
+  let lo=Math.min(...all),hi=Math.max(...all);const g=(hi-lo)*.12||hi*.1||1;lo-=g;hi+=g;
+  const X=i=>p.length===1?W/2:L+i*(W-2*L)/(p.length-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  const ln=(k,c,d)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="${d}" points="${p.map((q,i)=>X(i).toFixed(1)+','+Y(q[k]).toFixed(1)).join(' ')}"/>`+p.map((q,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(q[k]).toFixed(1)}" r="3" fill="${c}"/>`).join('');
+  const lab=(i,an)=>`<text x="${X(i).toFixed(1)}" y="${H-4}" text-anchor="${an}" font-size="10" fill="var(--mute)">${ymLab(p[i].ym)}</text>`;
+  const rows=p.slice(-6).reverse().map(q=>{const d=q.n-q.m;return `<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0"><span>${ymLab(q.ym)}</span><span>${money(q.n,cur)} <em class="${d<0?'neg':d>0?'pos':''}">${d>0?'+':''}${money(d,cur)}</em></span></div>`}).join('');
+  return `<div style="margin:10px 0"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Graf modal dan nilai ${esc(x.name||'akaun')}">${ln('m','var(--mute)','5 4')}${ln('n','var(--accent)','0')}${p.length===1?lab(0,'middle'):lab(0,'start')+lab(p.length-1,'end')}</svg>
+  <div style="font-size:11px;color:var(--mute);margin-bottom:4px"><span style="color:var(--accent)">━</span> Nilai &nbsp; ┅ Modal</div>${rows}</div>`;
+}
 function vSimpanan(C){
   const s=state.saving;
   const accs=s.accounts.map((x,i)=>{
@@ -2921,7 +2935,7 @@ function vSimpanan(C){
       <div class="acc-h lg"><label class="logo ${okLogo(x.logo)?'has':''}" title="Letak logo"><input type="file" accept="image/*" hidden data-logo="${i}" aria-label="Letak logo ${esc(x.name)}">${okLogo(x.logo)?`<img src="${esc(x.logo)}" alt="Logo ${esc(x.name)}">`:'<span aria-hidden="true">+</span>'}</label>${inT(`saving.accounts.${i}.name`,x.name,'Nama akaun','Nama akaun')}${del('saving.accounts',i,x.name||'akaun')}</div>
       <div class="asum mini"><div class="av"><b>${money(+x.nilai||0,x.cur)}</b><em class="${pr<0?'neg':pr>0?'pos':''}">${pr>0?'+':''}${money(pr,x.cur)}${usd?` (≈ ${rm(pr*fx(x))})`:''}</em></div><span class="hroi ${pr<0?'dn':'up'}">${pr<0?'▼':'▲'} ${pc(Math.abs(roi),2)}</span><button type="button" class="accx" data-act="accx" data-i="${i}" aria-expanded="${op}" aria-label="Ubah akaun ${esc(x.name||'')}">${op?'▴':'▾'}</button></div>
       ${op?`      <div class="seg sm" role="group" aria-label="Matawang">${[['MYR','MYR (RM)'],['USD','USD ($)']].map(([v,t])=>`<button data-act="cur" data-i="${i}" data-v="${v}" aria-pressed="${(x.cur||'MYR')===v}">${t}</button>`).join('')}</div>
-      <div class="acc-g"><label class="lab">Modal (${usd?'USD':'RM'})${inN(`saving.accounts.${i}.modal`,x.modal,'Modal '+(x.name||''))}</label><label class="lab">Nilai sekarang (${usd?'USD':'RM'})${inN(`saving.accounts.${i}.nilai`,x.nilai,'Nilai '+(x.name||''))}</label></div>`:''}
+      <div class="acc-g"><label class="lab">Modal (${usd?'USD':'RM'})${inN(`saving.accounts.${i}.modal`,x.modal,'Modal '+(x.name||''))}</label><label class="lab">Nilai sekarang (${usd?'USD':'RM'})${inN(`saving.accounts.${i}.nilai`,x.nilai,'Nilai '+(x.name||''))}</label></div>${accHist(x)}`:''}
       <div class="share">${bar(share)}<span>${pc(share,1)} daripada jumlah</span>${okLogo(x.logo)?`<button class="lnk" data-act="logo-clear" data-i="${i}">Buang logo</button>`:''}</div>
     </div>`}).join('');
   const _lv=C.lv.slice(1),_n=_lv.length;
@@ -4099,7 +4113,7 @@ document.addEventListener('click',e=>{
     const [doc,arr]=getArr(b.dataset.k),ix=+b.dataset.i,item=arr[ix],kk=b.dataset.k;arr.splice(ix,1);if(kk==='saving.accounts')accOpen={};if(kk==='saving.goals'){gOpen={};gIco={}}touch(doc);later();
     setUndo('Dipadam',()=>{const [d2,a2]=getArr(kk);a2.splice(Math.min(ix,a2.length),0,item);touch(d2);later()});return}
   if(act==='reset-paid'){state.komitmen.items.forEach(x=>x.paid=false);touch('komitmen');later();return}
-  if(act==='snap'){if(!b.dataset.ym&&!monthEnd()&&!b.dataset.armed){b.dataset.armed='1';const o=b.innerHTML;b.textContent='Belum hujung bulan. Tekan lagi untuk simpan';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.innerHTML=o}},4000);return}const C=calc(),ym=b.dataset.ym||nowYm();let h=state.saving.history.find(x=>x.ym===ym);if(!h){h={ym};state.saving.history.push(h)}h.modal=+C.modal.toFixed(2);h.nilai=+C.nilai.toFixed(2);touch('saving');later();return}
+  if(act==='snap'){if(!b.dataset.ym&&!monthEnd()&&!b.dataset.armed){b.dataset.armed='1';const o=b.innerHTML;b.textContent='Belum hujung bulan. Tekan lagi untuk simpan';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.innerHTML=o}},4000);return}const C=calc(),ym=b.dataset.ym||nowYm();let h=state.saving.history.find(x=>x.ym===ym);if(!h){h={ym};state.saving.history.push(h)}h.modal=+C.modal.toFixed(2);h.nilai=+C.nilai.toFixed(2);h.acc=state.saving.accounts.map(a=>({id:a.id||(a.id=uidx()),cur:a.cur||'MYR',m:+(+a.modal||0).toFixed(2),n:+(+a.nilai||0).toFixed(2)}));touch('saving');later();return}
   if(act==='backup'){const fn='money-manage-sandaran.json',txt=JSON.stringify(state,null,2);
     try{localStorage.setItem('mm-bk-last',todayISO())}catch(x){}document.dispatchEvent(new Event('mm-sec'));
     const local=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();a.remove()};
@@ -5178,6 +5192,9 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-22-sejarah-akaun',d:'2026-12-22',
+  ms:['Simpan snapshot kini turut simpan modal dan nilai setiap akaun','Tekan ▾ pada kad akaun untuk tengok graf nilai vs modal (sampai 12 bulan)','Senarai 6 bulan terkini tunjuk nilai dan untung rugi akaun tu'],
+  en:['Save snapshot now also stores capital and value for each account','Tap ▾ on an account card to see a value vs capital chart (up to 12 months)','A list of the latest 6 months shows that account’s value and gain or loss']},
  {id:'2026-12-19-b',d:'2026-12-19',
   ms:['Tab Bil, Ansuran: ayat panduan di bawah jalur bulan dipendekkan (Tekan bulatan untuk tanda dah simpan / Bercahaya = dah simpan) dan terjemahan English disatukan'],
   en:['Bills tab, Installments: hint text under the month strip shortened (Tap a circle to mark as saved / Glowing = saved) and English translation made consistent']},
