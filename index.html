@@ -2111,7 +2111,10 @@ body.ro main :is(input,textarea,select,button,label,.tick,[data-act]){pointer-ev
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-label="Tab baru"><div class="shc"><h2>Tab baru</h2><label class="lab">Nama tab<input class="in t" id="shN" maxlength="18" autocomplete="off" placeholder="cth Makan, Kereta, Hadiah"></label><div><p class="eyebrow" style="margin-bottom:8px">Pilih ikon</p><div class="emj" id="shE"></div></div><label class="lab">Atau taip emoji sendiri<input class="in t" id="shC" maxlength="6" autocomplete="off" placeholder="cth 🥭"></label><div class="btns"><button class="btn" id="shOk">Tambah tab</button><button class="btn ghost" id="shNo">Batal</button></div></div></div>
 <div id="lock" hidden role="dialog" aria-modal="true" aria-label="Kunci app"><div class="lk"><div class="lkt" id="lkT">Masukkan PIN</div><div class="dots" id="lkD"></div><div class="lkm" id="lkM" role="status"></div><div class="pad" id="lkP"></div><div class="lkb"><button id="lkBio" hidden>Guna cap jari</button><button id="lkX" hidden>Batal</button><button id="lkF" hidden>Lupa PIN? Log keluar</button></div></div></div>
 <style id="polish">
-.eyeb{position:relative;z-index:5;vertical-align:middle;margin:-10px 0 -10px 4px;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:inherit;display:inline-grid;place-items:center;cursor:pointer}
+.eyep{display:flex!important;align-items:center;gap:2px}
+.eyep span{line-height:1}
+.eyeb svg{display:block;width:16px;height:16px}
+.eyeb{position:relative;z-index:5;flex:none;padding:0;margin:-12px 0;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:inherit;display:inline-grid;place-items:center;cursor:pointer}
 html.hm input.in.n{-webkit-text-security:disc}
 
 /* ===== barisan senarai: teks gelap, bukan biru; nombor dalam kapsul ===== */
@@ -2815,7 +2818,7 @@ function vRingkasan(C){
   <section class="hero" aria-label="Jumlah aset">
     <span class="h3d-glare" aria-hidden="true"></span>
     <div class="h3d-coin" aria-hidden="true"><div class="cn"><i style="--z:-3px"></i><i style="--z:-2px"></i><i style="--z:-1px"></i><i style="--z:0px"></i><i style="--z:1px"></i><i style="--z:2px"></i><i style="--z:3px"></i><b class="face fr"><u>${esc(C.cur.icon)}</u></b><b class="face bk"><u>${esc(C.cur.icon)}</u></b></div></div>
-    <p class="eyebrow">Jumlah aset <button type="button" class="eyeb" data-eye aria-pressed="${hideRM}" aria-label="${hideRM?'Tunjuk angka':'Sorok angka'}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.500S22 12 22 12s-3.5 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/>${hideRM?'<path d="M4 4l16 16"/>':''}</svg></button></p>
+    <p class="eyebrow eyep"><span>Jumlah aset</span><button type="button" class="eyeb" data-eye aria-pressed="${hideRM}" aria-label="${hideRM?'Tunjuk angka':'Sorok angka'}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.500S22 12 22 12s-3.5 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/>${hideRM?'<path d="M4 4l16 16"/>':''}</svg></button></p>
     <div class="big num">${rm(C.nilai)}</div>
     <div class="lvl"><span class="lvl-ic" aria-hidden="true">${esc(C.cur.icon)}</span><span>${esc(C.cur.name).toUpperCase()}</span></div>
     ${bar(C.lProg)}
@@ -5233,6 +5236,9 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-22-mata-selari',d:'2026-12-22',
+  ms:['Ikon mata diselaraskan supaya sebaris dan seimbang dengan tulisan Jumlah aset'],
+  en:['Eye icon aligned and balanced with the Total assets label']},
 {id:'2026-12-22-sorok-ringkasan',d:'2026-12-22',
   ms:['Butang mata kini sorok angka di tab Ringkasan sahaja','Tab lain seperti Bil tetap tunjuk angka macam biasa'],
   en:['The eye button now hides amounts on the Summary tab only','Other tabs such as Bills show amounts as usual']},
