@@ -3869,6 +3869,7 @@ let shIcon='🛒',shMode='tab';
 const main=document.getElementById('main');
 const curTab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'ringkasan'};
 let pendingFocus=null;
+window.mmRender=render;
 function render(){
   if(popKey){blQ='';blCat=''}
   syncTabs();navCustom();
@@ -5161,7 +5162,7 @@ function openIntro(){introCss();inI=0;if(!inEl){
  introPaint();inEl.hidden=false;void inEl.offsetWidth;inEl.classList.add('open')}
 function setLang(l){
   lang=l;put('mm-lang',l);document.documentElement.lang=l==='en'?'en':'ms';
-  if(typeof render==='function')render();walk(document.body);paint();if(inEl&&!inEl.hidden)introPaint();
+  if(window.mmRender)window.mmRender();walk(document.body);paint();if(inEl&&!inEl.hidden)introPaint();
 }
 function openD(){paint();dlg.hidden=false;void dlg.offsetWidth;dlg.classList.add('open');btn.classList.add('on');btn.setAttribute('aria-expanded','true')}
 function closeD(){dlg.classList.remove('open');btn.classList.remove('on');btn.setAttribute('aria-expanded','false');setTimeout(function(){if(!dlg.classList.contains('open'))dlg.hidden=true},520)}
@@ -5311,6 +5312,9 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-23-kad-streak-baru',d:'2026-12-23',
+  ms:['Kad streak direka semula: api lebih besar, kotak lebih padat','Ayat dalam kad streak dipendekkan','Kad streak kini ikut bahasa terus bila ditukar'],
+  en:['Redesigned streak card: bigger flame, more compact box','Shorter wording on the streak card','Streak card now follows the language as soon as you switch']},
 {id:'2026-12-22-tajuk-bold',d:'2026-12-22',
   ms:['Tulisan Money Manage lebih tebal dan besar sikit'],
   en:['The Money Manage title is bolder and slightly larger']},
