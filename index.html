@@ -549,7 +549,7 @@ html{touch-action:manipulation;-webkit-overflow-scrolling:touch}
 .hsum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;margin:12px 0 14px;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--mint) 8%,transparent);border:1px solid color-mix(in srgb,var(--mint) 20%,transparent)}
 .hsum .hp small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
 .hsum .hp b{font-family:var(--display);font-size:28px;letter-spacing:-.02em;line-height:1.15}
-.hroi{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px}
+.hroi{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
 .hroi.up{color:var(--accent);background:color-mix(in srgb,var(--mint) 16%,transparent);border:1px solid color-mix(in srgb,var(--mint) 30%,transparent)}
 .hroi.dn{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent);border:1px solid color-mix(in srgb,var(--bad) 30%,transparent)}
 .hsum .hrow{grid-column:1/-1;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px}
@@ -1321,7 +1321,7 @@ main.enter>*{will-change:transform,opacity}
 :root:root:root:root:root:root .panel.alloc .al-hl{display:flex;flex-direction:column;gap:2px;min-width:0}
 :root:root:root:root:root:root .panel.alloc .al-hl small{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 :root:root:root:root:root:root .panel.alloc .al-hl b{font-family:var(--display);font-size:26px;line-height:1.1;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-:root:root:root:root:root:root .panel.alloc .al-pill{flex:none;padding:5px 11px;border-radius:99px;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;border:1px solid transparent}
+:root:root:root:root:root:root .panel.alloc .al-pill{flex:none;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;border:1px solid transparent}
 :root:root:root:root:root:root .panel.alloc .al-pill.ok{color:#047857;background:color-mix(in srgb,#10B981 16%,transparent);border-color:color-mix(in srgb,#10B981 40%,transparent)}
 :root:root:root:root:root:root .panel.alloc .al-pill.ov{color:#B45309;background:color-mix(in srgb,#F59E0B 18%,transparent);border-color:color-mix(in srgb,#F59E0B 45%,transparent)}
 :root:root:root:root:root:root .panel.alloc .al-pill.lo{color:#BE123C;background:color-mix(in srgb,#F43F5E 12%,transparent);border-color:color-mix(in srgb,#F43F5E 36%,transparent)}
@@ -1430,14 +1430,17 @@ main.enter>*{will-change:transform,opacity}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .panel.alloc .alrow button.btn.x[data-act][data-act][data-act][data-act][data-act][data-act][data-act][data-act][data-act][data-act]:active{opacity:1 !important}
 :root:root:root:root:root:root:root:root:root:root:root:root .panel.alloc .al-note{margin-top:8px !important;font-size:11px !important}
 </style><style>
-.panel.stk{padding:12px 14px}
-.stk-top{display:flex;align-items:center;gap:14px}
-.stk-i{flex:1;min-width:0;display:grid;gap:5px}.stk-i p{margin:0}
-.stk-h{font-size:14px;font-weight:700}.stk-h b{font-size:24px;margin-right:2px}
-.stk-msg,.stk-nx{font-size:12px;opacity:.72}
-.stk-bar{height:6px;border-radius:9px;background:rgba(127,127,127,.22);overflow:hidden}
-.stk-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8b8d95,#c9cbd1)}
-.stk-f{width:80px;height:104px;flex:none;overflow:visible;--a:#70727a;--b:#94969e;--c:#cfd0d5;--i:#dcdde1;--w:#fff}
+.panel.stk{--g:140,142,150;padding:10px 14px;position:relative;overflow:hidden;border:1px solid rgba(var(--g),.38);background-image:radial-gradient(120% 100% at 0 0,rgba(var(--g),.26),transparent 62%)}
+.stk.on.t1{--g:255,112,20}.stk.on.t2{--g:255,45,140}.stk.on.t3{--g:150,60,255}.stk.on.t4{--g:0,140,255}.stk.on.t5{--g:240,30,45}
+.stk p{margin:0}.stk-top{display:flex;align-items:center;gap:14px}
+.stk-halo{width:70px;height:84px;flex:none;display:grid;place-items:center}
+.stk-i{flex:1;min-width:0;display:grid;gap:4px}
+.stk-h{display:flex;align-items:baseline;gap:7px;font-size:14px;font-weight:700}.stk-h b{font-size:30px;line-height:1;font-weight:800}
+.stk-msg{justify-self:start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:rgba(var(--g),.18)}
+.stk-bar{margin-top:8px;height:6px;border-radius:9px;background:rgba(127,127,127,.2);overflow:hidden}
+.stk-bar i{display:block;height:100%;min-width:8px;border-radius:9px;background:linear-gradient(90deg,#8b8d95,#c9cbd1);box-shadow:0 0 10px rgba(var(--g),.8)}
+.stk-nx{display:flex;justify-content:space-between;gap:10px;margin-top:5px!important;font-size:11px;opacity:.75}
+.stk-f{width:66px;height:87px;flex:none;overflow:visible;--a:#70727a;--b:#94969e;--c:#cfd0d5;--i:#dcdde1;--w:#fff}
 .stk.on.t1 .stk-f{--a:#ff3b12;--b:#ff6a00;--c:#ff8f00;--i:#ffd000;--w:#fff27a;filter:drop-shadow(0 0 9px rgba(255,110,0,.6))}.stk.t1 .stk-bar i{background:linear-gradient(90deg,#ff3b12,#ff8f00)}
 .stk.on.t2 .stk-f{--a:#ff0a78;--b:#ff2e93;--c:#ff57ad;--i:#ff9fd0;--w:#fff0f7;filter:drop-shadow(0 0 9px rgba(255,45,140,.6))}.stk.t2 .stk-bar i{background:linear-gradient(90deg,#ff0a78,#ff57ad)}
 .stk.on.t3 .stk-f{--a:#6a00f4;--b:#8f1fff;--c:#b04dff;--i:#d29bff;--w:#f7ecff;filter:drop-shadow(0 0 9px rgba(150,50,255,.6))}.stk.t3 .stk-bar i{background:linear-gradient(90deg,#6a00f4,#b04dff)}
@@ -3018,22 +3021,22 @@ function streakCard(C){
   const s=state.saving,cur=nowYm(),g=+s.goal||0,n=C.streak;
   let run=0,best=0;s.monthly.filter(m=>m.ym<=cur).sort((a,b)=>a.ym<b.ym?-1:1).forEach(m=>{if(g>0&&m.amt>=g)best=Math.max(best,++run);else if(m.ym!==cur)run=0});
   const en=window.mmLang&&window.mmLang()==='en',L=(a,b)=>en?b:a,T=[[1,L('Percikan','Spark')],[3,L('Bara','Ember')],[6,L('Api','Flame')],[12,L('Marak','Blaze')],[24,L('Legenda','Legend')]],ni=T.findIndex(t=>n<t[0]),nx=T[ni],lo=ni>0?T[ni-1][0]:0;
-  const p=nx?(n-lo)/(nx[0]-lo):1,done=g>0&&C.thisGap<=0,t=!n?0:n>=24?5:n>=12?4:n>=6?3:n>=3?2:1;
-  const msg=!(g>0)?L('Set sasaran bulanan dulu untuk mula streak','Set a monthly goal to start a streak'):done?L('Bulan ni dah capai. Mantap!','Goal reached this month. Nice!'):n?L(`Simpan lagi ${rm(C.thisGap,0)} bulan ni untuk sambung streak`,`Save ${rm(C.thisGap,0)} more this month to keep your streak`):L(`Simpan lagi ${rm(C.thisGap,0)} bulan ni untuk mula streak`,`Save ${rm(C.thisGap,0)} more this month to start a streak`);
+  const p=nx?n/nx[0]:1,done=g>0&&C.thisGap<=0,t=!n?0:n>=24?5:n>=12?4:n>=6?3:n>=3?2:1;
+  const gap=rm(C.thisGap,0),msg=!(g>0)?L('Set sasaran dulu','Set a goal to start'):done?L('Bulan ni settle 🎉','Done for this month 🎉'):n?L(`Lagi ${gap} bulan ni`,`${gap} to go this month`):L(`${gap} untuk mula`,`${gap} to start`);
   const O='M292 50C300 38 345 42 390 62C480 105 560 200 562 290C565 350 548 385 548 420C548 465 570 488 600 488C632 488 640 450 652 438C665 426 680 440 692 462C715 505 730 560 730 625C730 800 580 922 390 922C190 922 40 770 40 580C40 470 90 370 150 305C163 294 172 300 170 315C165 390 178 435 192 465C200 390 240 340 285 290C320 250 340 205 338 160C336 110 310 85 292 66C288 58 288 54 292 50Z';
   const I='M452 352C460 360 440 390 437 440C432 540 470 590 520 660C550 700 567 720 567 760C565 850 490 920 390 920C290 920 212 850 212 750C212 690 232 650 255 634C262 634 262 660 278 680C292 700 320 705 318 685C305 640 300 610 302 560C310 470 390 390 452 352Z';
   const flick=(v,d)=>`<g transform="translate(390 920)"><g><animateTransform attributeName="transform" type="skewX" values="0;${v};0;${-v};0" dur="${d}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;.96 1.05;1.01 .99;1.03 .96;1 1" dur="${d*.6}s" repeatCount="indefinite"/><g transform="translate(-390 -920)">`,end='</g></g></g></g>';
   const crown=t>=4?`<text x="425" y="120" font-size="230" text-anchor="middle" transform="rotate(12 425 60)" style="font-family:'AppleEmoji',sans-serif">👑</text>`:'';
   return `<section data-notr class="panel stk${t?' on t'+t:''}">
-    <div class="stk-top"><svg class="stk-f" viewBox="0 -80 770 1020" aria-hidden="true"><defs>
+    <div class="stk-top"><div class="stk-halo"><svg class="stk-f" viewBox="0 -80 770 1020" aria-hidden="true"><defs>
       <linearGradient id="stk1" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" style="stop-color:var(--a)"/><stop offset=".6" style="stop-color:var(--b)"/><stop offset="1" style="stop-color:var(--c)"/></linearGradient>
       <linearGradient id="stk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--i)"/><stop offset=".85" style="stop-color:var(--w)"/></linearGradient>
       <linearGradient id="stk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6a8"/><stop offset=".5" stop-color="#ffd12e"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -18;0 0" dur="${t?2.8:4}s" repeatCount="indefinite"/>
       ${flick(t?4:2.5,t?2.4:3.6)}<path d="${O}" fill="url(#stk1)"/>${crown}${end}
       ${flick(t?-6:-4,t?1.8:2.8)}<path d="${I}" fill="url(#stk2)"/>${end}</g></svg>
-      <div class="stk-i"><p class="stk-h"><b>${n}</b> ${L('bulan streak','month streak')}</p><p class="stk-msg">${msg}</p>
-      <div class="stk-bar"><i style="width:${(p*100).toFixed(1)}%"></i></div>
-      <p class="stk-nx">${nx?L(`${nx[1]} lagi ${nx[0]-n} bulan`,`${nx[1]} in ${nx[0]-n} month${nx[0]-n>1?'s':''}`):T[4][1]} · ${L('Terpanjang','Longest')} ${best}</p></div></div>
+      </div><div class="stk-i"><p class="stk-h"><b>${n}</b>${L('bulan streak','month streak')}</p><p class="stk-msg">${msg}</p></div></div>
+    <div class="stk-bar"><i style="width:${(p*100).toFixed(1)}%"></i></div>
+    <p class="stk-nx"><span>${nx?L(`${nx[1]} lagi ${nx[0]-n} bulan`,`${nx[1]} in ${nx[0]-n} month${nx[0]-n>1?'s':''}`):T[4][1]}</span><span>${L('Rekod','Best')}: ${best}</span></p>
   </section>`;
 }
 function vSimpanan(C){
@@ -5158,7 +5161,7 @@ function openIntro(){introCss();inI=0;if(!inEl){
  introPaint();inEl.hidden=false;void inEl.offsetWidth;inEl.classList.add('open')}
 function setLang(l){
   lang=l;put('mm-lang',l);document.documentElement.lang=l==='en'?'en':'ms';
-  walk(document.body);paint();if(inEl&&!inEl.hidden)introPaint();
+  if(typeof render==='function')render();walk(document.body);paint();if(inEl&&!inEl.hidden)introPaint();
 }
 function openD(){paint();dlg.hidden=false;void dlg.offsetWidth;dlg.classList.add('open');btn.classList.add('on');btn.setAttribute('aria-expanded','true')}
 function closeD(){dlg.classList.remove('open');btn.classList.remove('on');btn.setAttribute('aria-expanded','false');setTimeout(function(){if(!dlg.classList.contains('open'))dlg.hidden=true},520)}
