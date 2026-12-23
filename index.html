@@ -5312,6 +5312,12 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-23-pingat-apung',d:'2026-12-23',
+  ms:['Pingat tak berpusing lagi, cuma terapung naik turun perlahan'],
+  en:['The medal no longer spins, it just floats gently up and down']},
+{id:'2026-12-23-pingat-pusing',d:'2026-12-23',
+  ms:['Pingat kini pusing penuh dengan licin dan nampak lebih tebal'],
+  en:['The medal now does a smooth full spin and looks thicker']},
 {id:'2026-12-23-pingat-sahaja',d:'2026-12-23',
   ms:['Pingat di kad Jumlah aset kini tanpa bulatan latar, dan lebih besar'],
   en:['The medal on the Total assets card no longer has a circle behind it, and is bigger']},
@@ -6792,7 +6798,11 @@ document.addEventListener('change',function(e){var t=e.target;
 <!-- NOTA / NOTE: tambah entri baru di atas CHANGELOG setiap kali fail ni diubah; nombor versi automatik, jangan edit. / Add a new entry at the TOP of CHANGELOG on every change; version is automatic. -->
 <style id="medal-only">
 /* pingat sahaja: buang bulatan, cincin emas & bayang */
-html body .hero .h3d-coin .cn>i{display:none!important}
+html body .hero .h3d-coin .cn>i,html body .hero .h3d-coin .bk{display:none!important}
+html body .hero .h3d-coin .cn{transform:none;transform-style:flat;animation:none}
+html body .hero .h3d-coin .fr{transform:none}
+@media (prefers-reduced-motion:no-preference){html body .hero .h3d-coin .cn{animation:medalFloat 3.6s ease-in-out infinite}}
+@keyframes medalFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 html body .hero .h3d-coin::after{display:none!important}
 html body .hero .h3d-coin .face{background:none!important;border:0!important;box-shadow:none!important}
 html body .hero .h3d-coin .face u{font-size:56px!important}
