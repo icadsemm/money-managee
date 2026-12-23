@@ -1429,7 +1429,22 @@ main.enter>*{will-change:transform,opacity}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .panel.alloc .alrow button.btn.x[data-act][data-act][data-act][data-act][data-act][data-act][data-act][data-act][data-act][data-act]{width:24px !important;height:24px !important;min-width:24px !important;min-height:24px !important;padding:0 !important;border:0 !important;border-radius:50% !important;background:none !important;background-image:none !important;box-shadow:none !important;font-size:16px !important;line-height:1 !important;opacity:.45 !important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .panel.alloc .alrow button.btn.x[data-act][data-act][data-act][data-act][data-act][data-act][data-act][data-act][data-act][data-act]:active{opacity:1 !important}
 :root:root:root:root:root:root:root:root:root:root:root:root .panel.alloc .al-note{margin-top:8px !important;font-size:11px !important}
-</style></head><body><svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false" data-notr><defs>
+</style><style>
+.panel.stk{padding:12px 14px}
+.stk-top{display:flex;align-items:center;gap:14px}
+.stk-i{flex:1;min-width:0;display:grid;gap:5px}.stk-i p{margin:0}
+.stk-h{font-size:14px;font-weight:700}.stk-h b{font-size:24px;margin-right:2px}
+.stk-msg,.stk-nx{font-size:12px;opacity:.72}
+.stk-bar{height:6px;border-radius:9px;background:rgba(127,127,127,.22);overflow:hidden}
+.stk-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8b8d95,#c9cbd1)}
+.stk-f{width:80px;height:104px;flex:none;overflow:visible;--a:#70727a;--b:#94969e;--c:#cfd0d5;--i:#dcdde1;--w:#fff}
+.stk.on.t1 .stk-f{--a:#ff3b12;--b:#ff6a00;--c:#ff8f00;--i:#ffd000;--w:#fff27a;filter:drop-shadow(0 0 9px rgba(255,110,0,.6))}.stk.t1 .stk-bar i{background:linear-gradient(90deg,#ff3b12,#ff8f00)}
+.stk.on.t2 .stk-f{--a:#ff0a78;--b:#ff2e93;--c:#ff57ad;--i:#ff9fd0;--w:#fff0f7;filter:drop-shadow(0 0 9px rgba(255,45,140,.6))}.stk.t2 .stk-bar i{background:linear-gradient(90deg,#ff0a78,#ff57ad)}
+.stk.on.t3 .stk-f{--a:#6a00f4;--b:#8f1fff;--c:#b04dff;--i:#d29bff;--w:#f7ecff;filter:drop-shadow(0 0 9px rgba(150,50,255,.6))}.stk.t3 .stk-bar i{background:linear-gradient(90deg,#6a00f4,#b04dff)}
+.stk.on.t4 .stk-f{--a:#0047ff;--b:#007bff;--c:#00b2ff;--i:#63e0ff;--w:#eefcff;filter:drop-shadow(0 0 9px rgba(0,140,255,.6))}.stk.t4 .stk-bar i{background:linear-gradient(90deg,#0047ff,#00b2ff)}
+.stk.on.t5 .stk-f{--a:#c4001a;--b:#f0102a;--c:#ff3d2e;--i:#ff9a1f;--w:#ffe970;filter:drop-shadow(0 0 9px rgba(255,30,40,.6))}.stk.t5 .stk-bar i{background:linear-gradient(90deg,#c4001a,#ff3d2e)}
+</style>
+</head><body><svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false" data-notr><defs>
 <linearGradient id="giE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#047857"/></linearGradient>
 <linearGradient id="giG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FEF08A"/><stop offset=".55" stop-color="#F5B82E"/><stop offset="1" stop-color="#B7791F"/></linearGradient>
 <linearGradient id="giGd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99A1B"/><stop offset="1" stop-color="#8A5A0B"/></linearGradient>
@@ -2999,6 +3014,28 @@ function dustRM(){
     if(alive&&el<2000)requestAnimationFrame(frame);else cv.remove()};
   frame(performance.now());
 }
+function streakCard(C){
+  const s=state.saving,cur=nowYm(),g=+s.goal||0,n=C.streak;
+  let run=0,best=0;s.monthly.filter(m=>m.ym<=cur).sort((a,b)=>a.ym<b.ym?-1:1).forEach(m=>{if(g>0&&m.amt>=g)best=Math.max(best,++run);else if(m.ym!==cur)run=0});
+  const T=[[1,'Percikan'],[3,'Bara'],[6,'Api'],[12,'Marak'],[24,'Legenda']],ni=T.findIndex(t=>n<t[0]),nx=T[ni],lo=ni>0?T[ni-1][0]:0;
+  const p=nx?(n-lo)/(nx[0]-lo):1,done=g>0&&C.thisGap<=0,t=!n?0:n>=24?5:n>=12?4:n>=6?3:n>=3?2:1;
+  const msg=!(g>0)?'Set sasaran bulanan dulu untuk mula streak':done?'Bulan ni dah capai. Mantap!':`Simpan lagi ${rm(C.thisGap,0)} bulan ni untuk ${n?'sambung':'mula'} streak`;
+  const O='M292 50C300 38 345 42 390 62C480 105 560 200 562 290C565 350 548 385 548 420C548 465 570 488 600 488C632 488 640 450 652 438C665 426 680 440 692 462C715 505 730 560 730 625C730 800 580 922 390 922C190 922 40 770 40 580C40 470 90 370 150 305C163 294 172 300 170 315C165 390 178 435 192 465C200 390 240 340 285 290C320 250 340 205 338 160C336 110 310 85 292 66C288 58 288 54 292 50Z';
+  const I='M452 352C460 360 440 390 437 440C432 540 470 590 520 660C550 700 567 720 567 760C565 850 490 920 390 920C290 920 212 850 212 750C212 690 232 650 255 634C262 634 262 660 278 680C292 700 320 705 318 685C305 640 300 610 302 560C310 470 390 390 452 352Z';
+  const flick=(v,d)=>`<g transform="translate(390 920)"><g><animateTransform attributeName="transform" type="skewX" values="0;${v};0;${-v};0" dur="${d}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;.98 1.04;1 1;1.02 .97;1 1" dur="${d*.7}s" repeatCount="indefinite"/><g transform="translate(-390 -920)">`,end='</g></g></g></g>';
+  const crown=t>=4?`<text x="425" y="120" font-size="230" text-anchor="middle" transform="rotate(12 425 60)" style="font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">👑</text>`:'';
+  return `<section class="panel stk${t?' on t'+t:''}">
+    <div class="stk-top"><svg class="stk-f" viewBox="0 -80 770 1020" aria-hidden="true"><defs>
+      <linearGradient id="stk1" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" style="stop-color:var(--a)"/><stop offset=".6" style="stop-color:var(--b)"/><stop offset="1" style="stop-color:var(--c)"/></linearGradient>
+      <linearGradient id="stk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--i)"/><stop offset=".85" style="stop-color:var(--w)"/></linearGradient>
+      <linearGradient id="stk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6a8"/><stop offset=".5" stop-color="#ffd12e"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs>
+      ${flick(t?2.5:1,t?1.6:3.2)}<path d="${O}" fill="url(#stk1)"/>${crown}${end}
+      ${flick(t?-4:-1.5,t?1.1:2.6)}<path d="${I}" fill="url(#stk2)"/>${end}</svg>
+      <div class="stk-i"><p class="stk-h"><b>${n}</b> bulan streak</p><p class="stk-msg">${msg}</p>
+      <div class="stk-bar"><i style="width:${(p*100).toFixed(1)}%"></i></div>
+      <p class="stk-nx">${nx?`${nx[1]} lagi ${nx[0]-n} bulan`:'Legenda'} · Terpanjang ${best}</p></div></div>
+  </section>`;
+}
 function vSimpanan(C){
   const s=state.saving;
   const accs=s.accounts.map((x,i)=>{
@@ -3067,6 +3104,7 @@ function vSimpanan(C){
   const AL=(s.alloc||[]).reduce((a,x)=>a+(+x.amt||0),0),AG=+s.allocGoal||0;
   const yrs={};s.monthly.forEach(m=>{if(m.amt>0){const y=m.ym.slice(0,4);(yrs[y]=yrs[y]||[]).push(+m.amt)}});
   return `
+  ${streakCard(C)}
   <section class="panel">
     ${head('Target simpanan','Hasil dikira dari purata simpanan bulanan sahaja, tak termasuk untung pelaburan.')}
     <div class="hxh sv">
