@@ -3017,23 +3017,23 @@ function dustRM(){
 function streakCard(C){
   const s=state.saving,cur=nowYm(),g=+s.goal||0,n=C.streak;
   let run=0,best=0;s.monthly.filter(m=>m.ym<=cur).sort((a,b)=>a.ym<b.ym?-1:1).forEach(m=>{if(g>0&&m.amt>=g)best=Math.max(best,++run);else if(m.ym!==cur)run=0});
-  const T=[[1,'Percikan'],[3,'Bara'],[6,'Api'],[12,'Marak'],[24,'Legenda']],ni=T.findIndex(t=>n<t[0]),nx=T[ni],lo=ni>0?T[ni-1][0]:0;
+  const en=window.mmLang&&window.mmLang()==='en',L=(a,b)=>en?b:a,T=[[1,L('Percikan','Spark')],[3,L('Bara','Ember')],[6,L('Api','Flame')],[12,L('Marak','Blaze')],[24,L('Legenda','Legend')]],ni=T.findIndex(t=>n<t[0]),nx=T[ni],lo=ni>0?T[ni-1][0]:0;
   const p=nx?(n-lo)/(nx[0]-lo):1,done=g>0&&C.thisGap<=0,t=!n?0:n>=24?5:n>=12?4:n>=6?3:n>=3?2:1;
-  const msg=!(g>0)?'Set sasaran bulanan dulu untuk mula streak':done?'Bulan ni dah capai. Mantap!':`Simpan lagi ${rm(C.thisGap,0)} bulan ni untuk ${n?'sambung':'mula'} streak`;
+  const msg=!(g>0)?L('Set sasaran bulanan dulu untuk mula streak','Set a monthly goal to start a streak'):done?L('Bulan ni dah capai. Mantap!','Goal reached this month. Nice!'):n?L(`Simpan lagi ${rm(C.thisGap,0)} bulan ni untuk sambung streak`,`Save ${rm(C.thisGap,0)} more this month to keep your streak`):L(`Simpan lagi ${rm(C.thisGap,0)} bulan ni untuk mula streak`,`Save ${rm(C.thisGap,0)} more this month to start a streak`);
   const O='M292 50C300 38 345 42 390 62C480 105 560 200 562 290C565 350 548 385 548 420C548 465 570 488 600 488C632 488 640 450 652 438C665 426 680 440 692 462C715 505 730 560 730 625C730 800 580 922 390 922C190 922 40 770 40 580C40 470 90 370 150 305C163 294 172 300 170 315C165 390 178 435 192 465C200 390 240 340 285 290C320 250 340 205 338 160C336 110 310 85 292 66C288 58 288 54 292 50Z';
   const I='M452 352C460 360 440 390 437 440C432 540 470 590 520 660C550 700 567 720 567 760C565 850 490 920 390 920C290 920 212 850 212 750C212 690 232 650 255 634C262 634 262 660 278 680C292 700 320 705 318 685C305 640 300 610 302 560C310 470 390 390 452 352Z';
-  const flick=(v,d)=>`<g transform="translate(390 920)"><g><animateTransform attributeName="transform" type="skewX" values="0;${v};0;${-v};0" dur="${d}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;.98 1.04;1 1;1.02 .97;1 1" dur="${d*.7}s" repeatCount="indefinite"/><g transform="translate(-390 -920)">`,end='</g></g></g></g>';
-  const crown=t>=4?`<text x="425" y="120" font-size="230" text-anchor="middle" transform="rotate(12 425 60)" style="font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">👑</text>`:'';
-  return `<section class="panel stk${t?' on t'+t:''}">
+  const flick=(v,d)=>`<g transform="translate(390 920)"><g><animateTransform attributeName="transform" type="skewX" values="0;${v};0;${-v};0" dur="${d}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;.96 1.05;1.01 .99;1.03 .96;1 1" dur="${d*.6}s" repeatCount="indefinite"/><g transform="translate(-390 -920)">`,end='</g></g></g></g>';
+  const crown=t>=4?`<text x="425" y="120" font-size="230" text-anchor="middle" transform="rotate(12 425 60)" style="font-family:'AppleEmoji',sans-serif">👑</text>`:'';
+  return `<section data-notr class="panel stk${t?' on t'+t:''}">
     <div class="stk-top"><svg class="stk-f" viewBox="0 -80 770 1020" aria-hidden="true"><defs>
       <linearGradient id="stk1" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" style="stop-color:var(--a)"/><stop offset=".6" style="stop-color:var(--b)"/><stop offset="1" style="stop-color:var(--c)"/></linearGradient>
       <linearGradient id="stk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--i)"/><stop offset=".85" style="stop-color:var(--w)"/></linearGradient>
-      <linearGradient id="stk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6a8"/><stop offset=".5" stop-color="#ffd12e"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs>
-      ${flick(t?2.5:1,t?1.6:3.2)}<path d="${O}" fill="url(#stk1)"/>${crown}${end}
-      ${flick(t?-4:-1.5,t?1.1:2.6)}<path d="${I}" fill="url(#stk2)"/>${end}</svg>
-      <div class="stk-i"><p class="stk-h"><b>${n}</b> bulan streak</p><p class="stk-msg">${msg}</p>
+      <linearGradient id="stk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6a8"/><stop offset=".5" stop-color="#ffd12e"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -18;0 0" dur="${t?2.8:4}s" repeatCount="indefinite"/>
+      ${flick(t?4:2.5,t?2.4:3.6)}<path d="${O}" fill="url(#stk1)"/>${crown}${end}
+      ${flick(t?-6:-4,t?1.8:2.8)}<path d="${I}" fill="url(#stk2)"/>${end}</g></svg>
+      <div class="stk-i"><p class="stk-h"><b>${n}</b> ${L('bulan streak','month streak')}</p><p class="stk-msg">${msg}</p>
       <div class="stk-bar"><i style="width:${(p*100).toFixed(1)}%"></i></div>
-      <p class="stk-nx">${nx?`${nx[1]} lagi ${nx[0]-n} bulan`:'Legenda'} · Terpanjang ${best}</p></div></div>
+      <p class="stk-nx">${nx?L(`${nx[1]} lagi ${nx[0]-n} bulan`,`${nx[1]} in ${nx[0]-n} month${nx[0]-n>1?'s':''}`):T[4][1]} · ${L('Terpanjang','Longest')} ${best}</p></div></div>
   </section>`;
 }
 function vSimpanan(C){
