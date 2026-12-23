@@ -5312,6 +5312,9 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-23-pingat-sahaja',d:'2026-12-23',
+  ms:['Pingat di kad Jumlah aset kini tanpa bulatan latar, dan lebih besar'],
+  en:['The medal on the Total assets card no longer has a circle behind it, and is bigger']},
 {id:'2026-12-23-kad-streak-baru',d:'2026-12-23',
   ms:['Kad streak direka semula: api lebih besar, kotak lebih padat','Ayat dalam kad streak dipendekkan','Kad streak kini ikut bahasa terus bila ditukar'],
   en:['Redesigned streak card: bigger flame, more compact box','Shorter wording on the streak card','Streak card now follows the language as soon as you switch']},
@@ -6787,4 +6790,11 @@ document.addEventListener('change',function(e){var t=e.target;
 })();
 </script>
 <!-- NOTA / NOTE: tambah entri baru di atas CHANGELOG setiap kali fail ni diubah; nombor versi automatik, jangan edit. / Add a new entry at the TOP of CHANGELOG on every change; version is automatic. -->
+<style id="medal-only">
+/* pingat sahaja: buang bulatan, cincin emas & bayang */
+html body .hero .h3d-coin .cn>i{display:none!important}
+html body .hero .h3d-coin::after{display:none!important}
+html body .hero .h3d-coin .face{background:none!important;border:0!important;box-shadow:none!important}
+html body .hero .h3d-coin .face u{font-size:56px!important}
+</style>
 </body></html>
