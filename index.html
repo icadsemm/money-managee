@@ -3102,7 +3102,7 @@ function vSimpanan(C){
   const _pos=mon.filter(x=>+x.m.amt>0),_tot=_pos.reduce((a,x)=>a+(+x.m.amt),0);
   const mstats=_pos.length?`<div class="mstats"><div><small>Purata</small><b>${rm(_tot/_pos.length,0)}</b></div><div><small>Jumlah</small><b>${rm(_tot,0)}</b></div><div><small>Capai sasaran</small><b>${C.hits} / ${C.counted}</b></div></div>`:'';
   const monRowsA=mon.map((x,j)=>{const prev=j>0?(+mon[j-1].m.amt||0):null;const diff=prev==null||!x.m.amt?null:(+x.m.amt-prev);
-    return `<div class="mrow"><span class="ml">${ymLab(x.m.ym)}</span>${inN(`saving.monthly.${x.i}.amt`,x.m.amt,'Simpanan '+ymLab(x.m.ym))}<span class="md num">${diff==null?'':`<em class="${diff>0?'up':diff<0?'dn':''}">${(diff>0?'+':'')+diff.toFixed(0)}</em> · `}${rm(cumMap[x.i],0)}</span>${del('saving.monthly',x.i,ymLab(x.m.ym))}</div>`});
+    return `<div class="mrow mr2"><span class="ml">${ymLab(x.m.ym)}</span><label class="mr2-in"><span>RM</span>${inN(`saving.monthly.${x.i}.amt`,x.m.amt,'Simpanan '+ymLab(x.m.ym))}</label><span class="md num">${diff==null?'':`<em class="${diff>0?'up':diff<0?'dn':''}">${(diff>0?'+':'')+diff.toFixed(0)}</em>`}<small>${rm(cumMap[x.i],0)}</small></span>${del('saving.monthly',x.i,ymLab(x.m.ym))}</div>`});
   const MONN=3;const monRows=(monAll?monRowsA:monRowsA.slice(-MONN)).join('');
   const monBtn=mon.length>MONN?`<button type="button" class="btn ghost monmore" data-act="monall" aria-expanded="${monAll}" style="width:100%">${monAll?'Sembunyi ▴':'Tunjuk semua ('+mon.length+') ▾'}</button>`:'';
   const hSorted=s.history.map((h,i)=>({h,i})).sort((x,y)=>x.h.ym<y.h.ym?-1:1),hLast=hSorted.length?hSorted[hSorted.length-1].h.ym:'',hIsOpen=ym=>ym in hiTog?hiTog[ym]:ym===hLast,hist=hSorted.map(({h,i})=>{const hOpen=hIsOpen(h.ym),pr=(+h.nilai||0)-(+h.modal||0),roi=h.modal>0?pr/h.modal:0;
@@ -5317,6 +5317,9 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-24-senarai-bulan-moden',d:'2026-12-24',
+  ms:['Tab Simpanan: senarai simpanan bulanan direka semula, lebih moden'],
+  en:['Savings tab: redesigned the monthly savings list']},
 {id:'2026-12-24-ansuran-padat',d:'2026-12-24',
   ms:['Tab Bil: kad Ansuran lebih kecil dan moden','Tekan kad untuk tengok butiran, tekan Ubah untuk edit','Ansuran yang dah langsai turun ke bawah'],
   en:['Bills tab: smaller, more modern instalment cards','Tap a card for details, tap Edit to change it','Paid-off instalments move to the bottom']},
@@ -6649,6 +6652,15 @@ html:root #main .am-panel .am.am2 .am2-e>summary{font-size:13px;font-weight:700;
 html:root #main .am-panel .am.am2 .am-pay{margin:0!important;min-height:0!important;padding:8px 12px!important;border-radius:12px!important}
 html:root #main .am-panel .am.am2 .am-pay small{display:none}
 html:root #main .am-panel .am.am2.fin{opacity:.7}html:root #main .am-panel .am.am2.fin .am2-bar{display:none}
+</style><style id="mr2">
+html:root #main .panel .list .mrow.mr2{display:flex!important;align-items:center;gap:8px!important;margin:0 0 8px!important;padding:8px 6px 8px 8px!important;border-radius:18px;border:1px solid color-mix(in srgb,var(--mint,#34d399) 20%,transparent)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--mint,#34d399) 10%,transparent),color-mix(in srgb,var(--ink) 3%,transparent))}
+html:root #main .panel .list .mrow.mr2 .ml{flex:0 0 54px!important;width:54px!important;padding:11px 0;text-align:center;font-size:12px;font-weight:800;border-radius:12px;color:var(--ink);background:color-mix(in srgb,var(--mint,#34d399) 18%,transparent);white-space:nowrap}
+html:root #main .panel .list .mrow.mr2 .mr2-in{flex:1 1 0;min-width:0;display:flex;align-items:baseline;justify-content:flex-end;gap:4px;font-size:10px;font-weight:700;color:var(--mute)}
+html:root #main .panel .list .mrow.mr2 .mr2-in .in{flex:1;width:100%!important;min-width:0;text-align:right;font-size:18px!important;font-weight:800;background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 2px!important}
+html:root #main .panel .list .mrow.mr2 .mr2-in .in:focus{background:color-mix(in srgb,var(--mint,#34d399) 16%,transparent)!important}
+html:root #main .panel .list .mrow.mr2 .md{flex:0 0 72px!important;width:72px!important;display:flex;flex-direction:column;align-items:flex-end;line-height:1.35}
+html:root #main .panel .list .mrow.mr2 .md em{font-style:normal;font-weight:800;font-size:12px}html:root #main .panel .list .mrow.mr2 .md small{font-size:10.5px;color:var(--mute)}
+html:root #main .panel .list .mrow.mr2 button{flex:0 0 28px!important;width:28px!important;min-width:28px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;opacity:.5}
 </style><style id="mm-lockfix">
 html.mmlock,html.mmlock body{overflow:hidden!important;overscroll-behavior:none!important;height:100%}
 #sheet,#rcp,#set,#rmsheet,#vedit,#wn{overscroll-behavior:contain;touch-action:none}
