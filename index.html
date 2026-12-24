@@ -3790,7 +3790,7 @@ function goalsHtml(C){
     return `<div class="acc goalc${r.met?' met':''}"><div class="acc-h"><button type="button" class="gico" data-act="gico" data-i="${i}" aria-expanded="${!!gIco[i]}" aria-label="Tukar ikon sasaran">${gIcoSvg(g.icon)}</button>${inT(`saving.goals.${i}.name`,g.name,'Nama sasaran','Nama sasaran')}${del('saving.goals',i,g.name||'sasaran')}</div>
     ${gIco[i]?`<div class="gico-pick" role="listbox" aria-label="Pilih ikon">${Object.keys(GEMO).map(k=>`<button type="button" class="${(g.icon||'target')===k?'on':''}" data-act="gicop" data-i="${i}" data-ic="${k}" aria-label="${k}">${gIcoSvg(k)}</button>`).join('')}</div>`:''}
     ${meta}
-    <div class="gl2"><div class="gtop"><div class="gbig" role="img" aria-label="${pc(p)}"><b>${Math.round(p*100)}</b><i>%</i></div><div class="gr"><span class="glab">Terkumpul</span><div class="num"><b>${rm(cur,0)}</b> <small>/ ${rm(t,0)}</small></div></div></div>
+    <div class="gl2"><div class="gtop"><div class="gbig" style="--p:${(p*100).toFixed(1)}" role="img" aria-label="${pc(p)}"><b>${Math.round(p*100)}</b><i>%</i></div><div class="gr"><span class="glab">Terkumpul</span><div class="num"><b>${rm(cur,0)}</b> <small>/ ${rm(t,0)}</small></div></div></div>
     <div class="gms" aria-hidden="true"><div class="gline"><i style="width:${(p*100).toFixed(1)}%"></i></div>${(nxm=>[25,50,75,100].map(m=>`<span class="gn ${p*100>=m-0.001&&t>0?'on':(m===nxm&&t>0?'nx':'')}" style="left:${m}%"><u>${p*100>=m-0.001&&t>0?'✓':''}</u><small>${rm(t*m/100,0)}</small></span>`).join(''))([25,50,75,100].find(m=>!(p*100>=m-0.001)))}</div>
     <div class="gfoot"><span class="gpill">${r.met?'Sasaran tercapai 🎉':(t>0?'Baki '+rm(r.rem,0):'Isi jumlah sasaran')}</span>${r.months?`<span class="geta">≈ <span>${r.months}</span> bln · ${dateLab}</span>`:''}</div></div>
     ${r.met?`<button type="button" class="btn gsave" data-act="garch" data-i="${i}">Simpan ke Dah capai 🏆</button>`:''}
@@ -5317,6 +5317,15 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-24-butang-petak',d:'2026-12-24',
+  ms:['Butang naik turun pada kad Sasaran kembali berbentuk petak'],
+  en:['The up and down buttons on Goal cards are square again']},
+{id:'2026-12-24-sasaran-padat',d:'2026-12-24',
+  ms:['Kad Sasaran lebih kecil dan padat'],
+  en:['Smaller, more compact Goal cards']},
+{id:'2026-12-24-sasaran-sejarah',d:'2026-12-24',
+  ms:['Sasaran direka semula dengan bulatan progress','Sejarah modal vs nilai lebih ringkas dan kemas'],
+  en:['Redesigned Goals with a progress ring','Cleaner, more compact Cost vs value history']},
 {id:'2026-12-24-pencapaian-baru',d:'2026-12-24',
   ms:['Pencapaian direka semula: pingat besar dalam bulatan progress dan kad level boleh diswipe'],
   en:['Redesigned Achievements: a large medal in a progress ring and swipeable level cards']},
@@ -6846,5 +6855,38 @@ html body .pc2-c em{font-style:normal;font-size:10.5px;font-weight:700;margin-to
 html body .pc2-c.done{border-color:rgba(246,215,123,.55);background:linear-gradient(180deg,rgba(246,215,123,.16),transparent)}
 html body .pc2-c.next{border:2px solid #34D399;background:linear-gradient(180deg,rgba(52,211,153,.22),transparent)}
 html body .pc2-c.lock span{filter:grayscale(1);opacity:.45}
+</style>
+<style id="goal-hist-modern">
+/* Sasaran */
+html body .acc.goalc{border-radius:26px;padding:16px}
+html body .goalc .acc-h input.in.t{background:none!important;border:0!important;box-shadow:none!important;text-align:left;font-size:18px;padding-left:4px}
+html body .goalc .gl2{background:none!important;border:0!important;box-shadow:none!important;padding:4px 0 0;text-align:center}
+html body .goalc .gtop{display:flex;flex-direction:column;align-items:center;gap:12px}
+html body .goalc .gbig{width:136px;height:136px;border-radius:50%;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;margin:0}
+html body .goalc .gbig::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:50%;background:conic-gradient(#10B981,#6EE7B7 calc(var(--p)*.7%),#F6D77B calc(var(--p)*1%),rgba(127,160,145,.22) 0);-webkit-mask:radial-gradient(closest-side,transparent 84%,#000 85%);mask:radial-gradient(closest-side,transparent 84%,#000 85%)}
+html body .goalc .gr{text-align:center}
+html body .goalc .gms{display:none}
+html body .goalc .gfoot{justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* Sejarah modal vs nilai */
+html body .acc.histc{border-radius:18px;margin-bottom:8px;padding-top:8px;padding-bottom:8px}
+html body .histc .hsum2{background:none!important;border:0!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:8px 0}
+html body .histc .hbig{border:0!important;padding:0}
+html body .histc .hflow{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body .histc .hflow .hpf{grid-column:1/-1}
+html body .histc .hflow .hmn{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:14px;border:1px solid var(--line);font-weight:800}
+html body .histc .hflow{display:block;border:0!important;padding:0}
+html body .histc .hflow .hmn{display:none}
+html body .goalc .acc-h input.in.t{font-size:15px!important;min-width:0}
+/* Sasaran padat */
+html body .acc.goalc{padding:12px;border-radius:20px;margin-bottom:10px}
+html body .goalc .gtop{flex-direction:row;justify-content:flex-start;gap:14px}
+html body .goalc .gbig{width:68px;height:68px;flex:0 0 68px}
+html body .goalc .gbig b{font-size:20px}
+html body .goalc .gbig i{font-size:10px}
+html body .goalc .gr{text-align:left;min-width:0}
+html body .goalc .gfoot{justify-content:space-between;margin-top:8px}
+html body .goalc .gico{width:36px!important;height:36px!important;min-width:36px}
+html body .goalc .acc-h input.in.t{height:36px!important;min-height:36px!important}
+html body .goalc .gplan{padding-top:4px;padding-bottom:4px;margin-top:8px}
 </style>
 </body></html>
