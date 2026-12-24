@@ -3172,7 +3172,7 @@ function vKomitmen(C){
   const inc=k.income.map((x,i)=>`<div class="row kmi">${inW(`komitmen.income.${i}.name`,x.name,'Sumber pendapatan','Sumber')}<label class="km-amt"><span>RM</span>${inN(`komitmen.income.${i}.amt`,x.amt,'Jumlah '+(x.name||'pendapatan'))}</label>${del('komitmen.income',i,x.name||'pendapatan')}</div>`).join('');
   const rowH=(x,i)=>{const sh=C.k.income>0&&x.amt>0?x.amt/C.k.income:0;return `<div class="row chk km ${x.paid?'paid':''} ${x.sv?'sv':''} ${sh>=.3?'hot':''}" style="--s:${Math.min(100,sh*100).toFixed(1)}%"><input type="checkbox" class="tick" data-k="komitmen.items.${i}.paid" data-t="b" ${x.paid?'checked':''} aria-label="Dah bayar ${esc(x.name)}">${inW(`komitmen.items.${i}.name`,x.name,'Nama komitmen','Nama')}${del('komitmen.items',i,x.name||'komitmen')}<label class="km-amt"><span>RM</span>${inN(`komitmen.items.${i}.amt`,x.amt,'Jumlah '+(x.name||'komitmen'))}</label><span class="pc">${sh?pc(sh,1)+' pendapatan':''}</span><i class="km-bar" aria-hidden="true"></i></div>`};
   const items=k.items.map((x,i)=>x.sv?'':rowH(x,i)).join(''),saves=k.items.map((x,i)=>x.sv?rowH(x,i):'').join('');
-  const notes=k.notes.map((x,i)=>`<div class="row note pinned">${PIN}${inA(`komitmen.notes.${i}`,String(x==null?'':x).replace(/^\s*\uD83D\uDCCC\uFE0F?\s*/,''),'Nota','Tulis nota')}${del('komitmen.notes',i,'nota')}</div>`).join('');
+  const notes=k.notes.map((x,i)=>`<div class="row note pinned kmn">${PIN}${inA(`komitmen.notes.${i}`,String(x==null?'':x).replace(/^\s*\uD83D\uDCCC\uFE0F?\s*/,''),'Nota','Tulis nota')}${del('komitmen.notes',i,'nota')}</div>`).join('');
   return `
   <section class="panel">
     <div class="sec-h">${head('Komitmen bulanan')}<label class="lab" style="width:190px"><span class="sr" style="position:absolute;left:-9999px">Bulan</span><input class="in t" type="month" data-k="komitmen.label" data-t="m" value="${esc(labYm(k.label))}" aria-label="Bulan"></label></div>
@@ -3208,7 +3208,7 @@ function vKomitmen(C){
 
   <section class="panel">
     ${head('Indikator')}
-    <div class="ix">
+    <div class="ix ixm">
       ${(()=>{const hasI=C.k.income>0,tone=ratioCls[1]||'good',pcv=hasI?Math.max(0,Math.min(100,C.k.ratio*100)):0,paid=C.k.n-C.k.unpaidN,pp=C.k.n>0?Math.round(paid/C.k.n*100):0;
       return `<div class="ix-hero t-${tone}"><div class="ix-top"><span class="ix-lab">Komitmen / pendapatan</span>${hasI?`<span class="ix-pill">${ratioCls[0]}</span>`:''}</div><div class="ix-big">${hasI?pc(C.k.ratio,1):'-'}</div>${hasI?`<div class="ix-gauge"><i style="width:${pcv}%"></i><u style="left:70%"></u><u style="left:90%"></u></div><div class="ix-scale"><span style="left:0">0%</span><span style="left:70%">70%</span><span style="left:90%">90%</span></div>`:''}</div>
       <div class="ix-tile"><span>Item dibayar</span><b>${paid} <em>daripada ${C.k.n}</em></b><div class="ix-mini"><i style="width:${pp}%"></i></div></div>
@@ -5317,6 +5317,15 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-24-nota-semua',d:'2026-12-24',
+  ms:['Nota di semua bahagian guna rupa kad baharu','Ikon pin nota kini betul-betul di tengah'],
+  en:['Notes in every section use the new card look','The note pin icon is now properly centred']},
+{id:'2026-12-24-indikator-garis',d:'2026-12-24',
+  ms:['Indikator: bulatan ditukar balik kepada bar garis dengan tanda 70% dan 90%'],
+  en:['Indicator: the ring is back to a bar with 70% and 90% marks']},
+{id:'2026-12-24-komitmen-moden',d:'2026-12-24',
+  ms:['Tab Komitmen: kotak komitmen dan pendapatan jadi petak melengkung yang lebih ringkas','Indikator dan Nota direka semula, lebih moden untuk mod cerah dan gelap','Butang \u201cPasti?\u201d tak lagi terpotong','English: nama komitmen terbesar kekal seperti yang anda taip'],
+  en:['Commitments tab: commitment and income rows are now simpler rounded cards','Indicator and Notes redesigned with a fresher look in light and dark mode','The \u201cSure?\u201d button is no longer cut off','English: the biggest commitment name stays exactly as you typed it']},
 {id:'2026-12-24-pingat-hd',d:'2026-12-24',
   ms:['Gambar pingat lebih tajam'],
   en:['Sharper medal images']},
@@ -6904,6 +6913,26 @@ sch()})();
 <style id="armfit">
 :root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i) body main .btn.x[data-armed]{width:max-content!important;min-width:max-content!important;padding-left:9px!important;padding-right:9px!important;white-space:nowrap;flex:none;justify-self:end}
 body main .acc-h:has(.btn.x[data-armed])>.in{min-width:0!important;width:0!important;flex:1 1 0!important}
+</style>
+<style id="km-ind">
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) main{--kc:#fff;--kb:#dcebe4;--ksh:0 6px 16px -8px rgba(12,74,52,.28);--hole:#fff;--track:#e4efea}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)[data-theme="dark"] main{--kc:linear-gradient(135deg,#17352a,#101f1a);--kb:rgba(110,231,183,.18);--ksh:0 8px 18px -10px #000;--hole:#14281f;--track:rgba(255,255,255,.09)}
+@media (prefers-color-scheme:dark){:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not([data-theme="light"]) main{--kc:linear-gradient(135deg,#17352a,#101f1a);--kb:rgba(110,231,183,.18);--ksh:0 8px 18px -10px #000;--hole:#14281f;--track:rgba(255,255,255,.09)}}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .panel .ix.ixm{gap:9px}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .panel .ix.ixm>div{background:var(--kc)!important;border:1px solid var(--kb)!important;border-radius:18px!important;box-shadow:var(--ksh)!important}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .panel .ix.ixm .ix-tile{padding:12px 14px!important}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .panel .ix.ixm .ix-row{grid-column:1/-1;display:flex!important;flex-direction:column;align-items:flex-start!important;gap:6px;padding:12px 14px!important}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .panel .ix.ixm .ix-row>div{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .panel .ix.ixm .ix-row>div b{text-align:left;min-width:0}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .panel .ix.ixm .ix-row>div em{white-space:nowrap;font-style:normal;font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--mint) 14%,transparent);color:var(--accent,var(--mint))}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) main .row.note.pinned{display:grid!important;grid-template-columns:30px minmax(0,1fr) auto!important;align-items:center;column-gap:6px!important;padding:8px 8px 8px 10px!important;margin:0 0 8px!important;background:var(--kc)!important;border:1px solid var(--kb)!important;border-radius:18px!important;box-shadow:var(--ksh)!important}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) main .row.note.pinned .in{background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;outline:0!important;padding:4px!important;min-height:0!important;font-size:14px;line-height:1.4}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) main .row.note.pinned .in:focus{border-bottom-color:#34d399!important}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) main .row.note.pinned .btn.x:not([data-armed]){width:26px!important;min-width:0!important;height:26px!important;min-height:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mute)!important}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .panel .ix.ixm .ix-mini{position:static!important;margin-top:10px!important}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .panel .ix.ixm .ix-hero{grid-column:1/-1;padding:14px!important}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) main .row.note.pinned .npin{align-self:center!important;justify-self:center;margin:0!important;width:28px!important;height:28px!important;display:grid!important;place-items:center;place-content:center;transform:none!important}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) main .row.note.pinned .npin svg{display:block;margin:0;transform:rotate(35deg)}
 </style>
 <style id="date-focus-fix">
 /* Highlight bahagian tarikh yang fokus: guna warna app (bukan biru sistem) */
