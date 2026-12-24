@@ -5317,6 +5317,15 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-24-gelap-tenang',d:'2026-12-24',
+  ms:['Ringkasan mod gelap: warna dilembutkan supaya lebih sedap mata'],
+  en:['Summary in dark mode: softer colours, easier on the eyes']},
+{id:'2026-12-24-ringkasan-gelap',d:'2026-12-24',
+  ms:['Ringkasan mod gelap: warna kotak lebih terang dan hidup'],
+  en:['Summary in dark mode: brighter, livelier card colours']},
+{id:'2026-12-24-ringkasan-segar',d:'2026-12-24',
+  ms:['Ringkasan: kotak Perlu perhatian direka semula','Kotak ringkasan kini lebih moden, dengan warna ikut bahagian'],
+  en:['Summary: redesigned the Needs attention list','Summary cards are more modern, colour-coded by section']},
 {id:'2026-12-24-logo-penuh',d:'2026-12-24',
   ms:['Pecahan aset: logo akaun kini penuh tanpa ruang kosong'],
   en:['Asset breakdown: account logos now fill their space']},
@@ -6686,6 +6695,41 @@ html:root #main .panel.axd .axd-l li small{grid-area:s!important;justify-self:en
 html:root #main .panel.axd .axd-l li .axd-k:has(img){padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:13px!important;overflow:hidden!important}
 html:root #main .panel.axd .axd-l li .axd-k:has(img)::before,html:root #main .panel.axd .axd-l li .axd-k:has(img)::after{display:none!important}
 html:root #main .panel.axd .axd-l li .axd-k img{position:static!important;display:block;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:cover!important;transform:scale(1.04)}
+</style><style id="home-fresh">
+html:root #main .panel:has(>.att) .att{display:flex!important;flex-direction:column;gap:8px!important;padding:0!important;margin:0!important}
+html:root #main .panel:has(>.att) .att li{margin:0!important}
+html:root #main .panel:has(>.att) .att a{--c:#94a3b8;display:flex!important;align-items:center;gap:12px;padding:12px!important;border:0!important;border-radius:16px!important;box-shadow:none!important;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,transparent),color-mix(in srgb,var(--c) 4%,transparent))!important}
+html:root #main .panel:has(>.att) .att a[data-s="warn"]{--c:#f5b72e}html:root #main .panel:has(>.att) .att a[data-s="bad"]{--c:#fb5a78}
+html:root #main .panel:has(>.att) .att .dot{flex:0 0 34px!important;width:34px!important;height:34px!important;border-radius:11px!important;margin:0!important;background:var(--c)!important;box-shadow:none!important;animation:none!important;position:relative}
+html:root #main .panel:has(>.att) .att .dot::before{content:"!"!important;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 17px/1 system-ui;color:#0b1a14;background:none!important}
+html:root #main .panel:has(>.att) .att .dot::after{display:none!important}
+html:root #main .panel:has(>.att) .att a[data-s="info"] .dot::before{content:"i"!important}
+html:root #main .panel:has(>.att) .att a>span:nth-child(2){flex:1;min-width:0}
+html:root #main .mods{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+html:root #main .mods .mod{--c:var(--mint,#34d399);grid-column:auto!important;min-width:0;padding:14px!important;border-radius:22px!important;border:0!important;box-shadow:none!important;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 22%,var(--g-in1,transparent)),color-mix(in srgb,var(--c) 5%,var(--g-in2,transparent)))!important}
+html:root #main .mods .mod::before,html:root #main .mods .mod::after{display:none!important}
+html:root #main .mods .mod:first-child,html:root #main .mods .mod:last-child:nth-child(even){grid-column:1/-1!important}
+html:root #main .mods .mod[href="#komitmen"]{--c:#f5b72e}html:root #main .mods .mod[href="#bil"]{--c:#38bdf8}html:root #main .mods .mod[href="#belanja"]{--c:#a78bfa}html:root #main .mods .mod[href="#delivery"]{--c:#fb923c}html:root #main .mods .mod.neg{--c:#fb5a78}
+html:root #main .mods .mod .eyebrow,html:root #main .mods .mod small{color:var(--mute)!important;-webkit-text-fill-color:currentColor}
+html:root #main .mods .mod .eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:700}
+html:root #main .mods .mod .v{font-size:22px!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor}
+html:root #main .mods .mod:first-child .v{font-size:32px!important}
+html:root #main .mods .mod.neg .v,html:root #main .mods .mod .v.neg{color:#fb5a78!important;-webkit-text-fill-color:#fb5a78}
+html:root #main .mods .mod .bar{height:6px!important;background:color-mix(in srgb,var(--ink) 12%,transparent)!important}
+html:root #main .mods .mod .bar>*{background:var(--c)!important}
+</style><style id="home-fresh-dark">
+html:root[data-theme="dark"] #main .mods .mod{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 12%,#15211d),#131d1a)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c) 22%,transparent)!important}
+html:root[data-theme="dark"] #main .mods .mod .eyebrow{color:color-mix(in srgb,var(--c) 70%,#cfd8d4)!important}
+html:root[data-theme="dark"] #main .mods .mod small{color:#9fb0a9!important}
+html:root[data-theme="dark"] #main .mods .mod .v:not(.neg){color:#fff!important;-webkit-text-fill-color:#fff}
+html:root[data-theme="dark"] #main .panel:has(>.att) .att a{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,#15211d),#131d1a)!important}
+@media (prefers-color-scheme:dark){
+html:root:not([data-theme="light"]) #main .mods .mod{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 12%,#15211d),#131d1a)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c) 22%,transparent)!important}
+html:root:not([data-theme="light"]) #main .mods .mod .eyebrow{color:color-mix(in srgb,var(--c) 70%,#cfd8d4)!important}
+html:root:not([data-theme="light"]) #main .mods .mod small{color:#9fb0a9!important}
+html:root:not([data-theme="light"]) #main .mods .mod .v:not(.neg){color:#fff!important;-webkit-text-fill-color:#fff}
+html:root:not([data-theme="light"]) #main .panel:has(>.att) .att a{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,#15211d),#131d1a)!important}
+}
 </style><style id="mm-lockfix">
 html.mmlock,html.mmlock body{overflow:hidden!important;overscroll-behavior:none!important;height:100%}
 #sheet,#rcp,#set,#rmsheet,#vedit,#wn{overscroll-behavior:contain;touch-action:none}
