@@ -1576,11 +1576,24 @@ html.rmlock,html.rmlock body{overflow:hidden!important;overscroll-behavior:none}
 #rmT{font-family:var(--display);font-size:18px;font-weight:700;padding:13px 14px}
 .rms{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 4px;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}
 .rms::-webkit-scrollbar{display:none}.rms>*{flex:none}
+.rmew{flex:none;border:1px solid var(--line);border-radius:18px;background:var(--surface2);overflow:hidden}
+.rmew .rms{margin:0;padding:8px;scroll-padding:0 8px;scroll-snap-type:x proximity;--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+.rmew .rms.more-l{--fl:36px}.rmew .rms.more-r{--fr:36px}
+.rmew .rme{scroll-snap-align:start;background:var(--surface)}
 .chq{font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer;white-space:nowrap}
 .chq[aria-pressed="true"]{border-color:var(--accent);background:var(--tint);color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .rme{width:44px;height:44px;border-radius:14px;padding:0;font-size:22px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface2);cursor:pointer}
 .rme[aria-pressed="true"]{border-color:var(--accent);background:var(--tint);box-shadow:0 0 0 2px var(--accent) inset}
 .rmg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* susunan seragam: label, jarak dan bucu sama untuk semua bahagian */
+#rmsheet .shc{gap:14px}
+#rmsheet .eyebrow{margin:0 0 7px}
+#rmsheet .rmh{padding:14px 16px}
+#rmsheet .lab{gap:7px}
+#rmsheet .lab .in{box-sizing:border-box;width:100%;min-width:0;height:46px;min-height:46px;margin:0}
+#rmT,#rmsheet .rmew,#rmsheet .rmseg{border-radius:14px}
+.rmqg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rmqg .chq{border-radius:12px;padding:11px 4px}
 #rmsheet input.in[type=date],#rmsheet input.in[type=time]{min-height:48px;font-size:15px;font-weight:700;border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:10px 12px;touch-action:manipulation}
 .rmseg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--surface2);border:1px solid var(--line)}
 .rmseg button{font:inherit;font-size:12.5px;font-weight:700;padding:10px 2px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer}
@@ -2737,10 +2750,10 @@ function rmSheetEl(){
   el.innerHTML=`<div class="shc" id="rmC"><div class="rmdrag" id="rmDrag"><div class="rmgrab" aria-hidden="true"></div>
     <div class="rmh" id="rmHero"><button type="button" class="rmx" id="rmX" aria-label="Tutup">&times;</button><div class="rmh-e" id="rmHE">🔔</div><div class="rmh-t"><div class="rmh-n" id="rmHN">–</div><div class="rmh-d" id="rmHD">Pilih tarikh di bawah</div></div></div></div>
     <input class="in t" id="rmT" maxlength="60" autocomplete="off" placeholder="Apa nak diingatkan? cth Tukar penapis air" aria-label="Apa nak diingatkan">
-    <div class="rms" id="rmE" aria-label="Ikon">${RM_ICONS.map(e=>`<button type="button" class="rme" data-e="${e}">${e}</button>`).join('')}</div>
-    <div><p class="eyebrow" style="margin-bottom:8px">Bila?</p><div class="rms" id="rmQ">${[['1d','Esok'],['7d','1 minggu'],['1m','1 bulan'],['3m','3 bulan'],['6m','6 bulan'],['12m','1 tahun']].map(q=>`<button type="button" class="chq" data-q="${q[0]}">${q[1]}</button>`).join('')}</div></div>
+    <div><p class="eyebrow">Ikon</p><div class="rmew"><div class="rms" id="rmE" aria-label="Ikon">${RM_ICONS.map(e=>`<button type="button" class="rme" data-e="${e}">${e}</button>`).join('')}</div></div></div>
+    <div><p class="eyebrow">Bila?</p><div class="rmqg" id="rmQ">${[['1d','Esok'],['7d','1 minggu'],['1m','1 bulan'],['3m','3 bulan'],['6m','6 bulan'],['12m','1 tahun']].map(q=>`<button type="button" class="chq" data-q="${q[0]}">${q[1]}</button>`).join('')}</div></div>
     <div class="rmg"><label class="lab">Tarikh<input class="in" type="date" id="rmD"></label><label class="lab">Masa (pilihan)<input class="in" type="time" id="rmM"></label></div>
-    <div><p class="eyebrow" style="margin-bottom:8px">Ulang</p><div class="rmseg" id="rmP">${[['','Sekali'],['m','Bulanan'],['m3','3 bln'],['m6','6 bln'],['y','Tahunan']].map(q=>`<button type="button" data-p="${q[0]}">${q[1]}</button>`).join('')}</div></div>
+    <div><p class="eyebrow">Ulang</p><div class="rmseg" id="rmP">${[['','Sekali'],['m','Bulanan'],['m3','3 bln'],['m6','6 bln'],['y','Tahunan']].map(q=>`<button type="button" data-p="${q[0]}">${q[1]}</button>`).join('')}</div></div>
     <div class="rmb"><button class="btn" id="rmOk">Simpan</button><div class="row2"><button class="btn ghost" id="rmCal">${CALIC} Masuk Kalendar</button><button class="btn ghost" id="rmDel" hidden>Padam</button></div></div></div>`;
   document.body.appendChild(el);
   const $=id=>document.getElementById(id),C=$('rmC');
@@ -2755,6 +2768,9 @@ function rmSheetEl(){
       H.className='rmh '+(f.days<=0?'bad':f.days<=3?'warn':'')}
     else{$('rmHN').textContent='–';$('rmHD').textContent='Pilih tarikh di bawah';H.className='rmh'}};
   RMS.sync=sync;
+  /* pudar di tepi tanda masih ada ikon lagi */
+  const E=$('rmE'),edge=()=>{E.classList.toggle('more-l',E.scrollLeft>2);E.classList.toggle('more-r',E.scrollLeft<E.scrollWidth-E.clientWidth-2)};
+  E.addEventListener('scroll',edge,{passive:true});RMS.edge=edge;
   /* tutup: animasi turun */
   let closing=false;
   const fin=()=>{el.hidden=true;el.classList.remove('out');closing=false;C.style.transition=C.style.transform='';el.style.opacity='';document.documentElement.classList.remove('rmlock')};
@@ -2803,6 +2819,7 @@ function rmOpen(i,title){
   $('rmOk').textContent=r?'Simpan':'Tambah peringatan';$('rmT').value=RMS.d.t;$('rmD').value=RMS.d.d;$('rmM').value=RMS.d.tm||'';
   const dl=$('rmDel');dl.hidden=!r;delete dl.dataset.armed;dl.classList.remove('danger');dl.textContent='Padam';
   $('rmC').scrollTop=0;RMS.sync();document.documentElement.classList.add('rmlock');el.hidden=false;
+  {const E=$('rmE'),on=E.querySelector('[aria-pressed="true"]');E.scrollLeft=on?on.offsetLeft-E.offsetLeft-(E.clientWidth-on.offsetWidth)/2:0;RMS.edge()}
   if(!r&&!RMS.d.t)setTimeout(()=>{try{$('rmT').focus({preventScroll:true})}catch(x){$('rmT').focus()}},120)}
 function axSplit(C){
   const COL=['#10B981','#6EE7B7','#2DD4BF','#F6D77B','#7DD3FC','#A5B4FC'];
@@ -5317,6 +5334,12 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-24-panel-peringatan-kemas',d:'2026-12-24',
+  ms:['Panel peringatan disusun semula: lebih padat dan seragam','Pilihan Bila? kini grid, semua nampak tanpa swipe'],
+  en:['Reminder panel rearranged: tidier and more consistent','When? options are now a grid, all visible without swiping']},
+{id:'2026-12-24-ikon-peringatan-swipe',d:'2026-12-24',
+  ms:['Peringatan: baris ikon kini boleh diswipe sampai habis','Baris ikon dikemaskan dalam kotak, dengan pudar di tepi tanda ada lagi'],
+  en:['Reminders: the icon row can now be swiped to the end','Tidier icon row in its own box, with a faded edge when there is more']},
 {id:'2026-12-24-gelap-tenang',d:'2026-12-24',
   ms:['Ringkasan mod gelap: warna dilembutkan supaya lebih sedap mata'],
   en:['Summary in dark mode: softer colours, easier on the eyes']},
@@ -6748,10 +6771,14 @@ function chk(){q=0;var on=!!document.querySelector(SEL);if(H.classList.contains(
 function sch(){if(!q)q=requestAnimationFrame(chk)}
 new MutationObserver(sch).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
 /* sentuh di luar kawasan boleh-scroll dalam panel = block (cegah latar bergerak) */
+var sx=0,sy=0;
+document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true,capture:true});
 document.addEventListener('touchmove',function(e){
  if(!H.classList.contains('mmlock'))return;
  var t=e.target,ov=t.closest&&t.closest(SEL);if(!ov){e.preventDefault();return}
+ var hz=Math.abs(e.touches[0].clientX-sx)>Math.abs(e.touches[0].clientY-sy);
  for(var n=t;n&&n!==ov.parentNode;n=n.parentNode){
+  if(hz&&n.nodeType===1&&n.scrollWidth>n.clientWidth+1){var x=getComputedStyle(n).overflowX;if(x==='auto'||x==='scroll')return}
   if(n.nodeType===1&&n.scrollHeight>n.clientHeight+1){var o=getComputedStyle(n).overflowY;if(o==='auto'||o==='scroll')return}}
  if(e.cancelable)e.preventDefault()},{passive:false});
 sch()})();
