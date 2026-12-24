@@ -3302,6 +3302,7 @@ const planCalc=(x,cur)=>{
 function plPaid(o){const cur=ymN(o.month||nowYm());return (o.plans||[]).reduce((a,x)=>{const c=planCalc(x,cur!=null?cur:ymN(nowYm()));return c.ok&&(c.paidNow||c.svNow)?a+c.amt:a},0)}
 function plPend(o){const cur=ymN(o.month||nowYm());return (o.plans||[]).reduce((a,x)=>{const c=planCalc(x,cur!=null?cur:ymN(nowYm()));return c.ok?a+c.now:a},0)}
 const planSum=(o,cur)=>(o.plans||[]).reduce((a,x)=>{const c=planCalc(x,cur);return c.ok?{now:a.now+c.now,left:a.left+c.left,sv:a.sv+(c.svNow?1:0)}:a},{now:0,left:0,sv:0});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.pl){const o=window.mmPl||(window.mmPl=new Set());d.open?o.add(d.dataset.pl):o.delete(d.dataset.pl)}},true);
 function bilPlus(P,o){
   const ym=o.month||nowYm(),cur=ymN(ym)!=null?ymN(ym):ymN(nowYm());
   const di=dueInfo(o.due,o.month),dueSet=o.due!==''&&o.due!=null&&+o.due!==0;
@@ -3319,9 +3320,11 @@ function bilPlus(P,o){
       pay=c.act&&!c.done||c.act&&c.done&&c.paidNow?`<button type="button" class="am-pay${c.paidNow?' on':''}" data-act="plpay" data-k="${K}" data-m="${c.curY}" aria-pressed="${c.paidNow}"><span class="am-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="am-pt"><b>${c.paidNow?'Dah bayar':'Tanda dah bayar'}</b><small>${c.paidNow?'Dah masuk Jumlah guna · tekan untuk batalkan':'Bulan ni · '+ymL(cur)}</small></span><em>${rm(c.amt)}</em></button>`:'';
     }
     const priceV=(+x.price>0)?x.price:((+x.amt>0&&+x.months>0)?+(x.amt*Math.round(x.months)).toFixed(2):x.price);
-    return `<div class="am"><div class="am-top">${inT(K+'.name',x.name,'Nama barang','Nama barang')}${del(P+'.plans',i,x.name||'ansuran')}</div>
-      ${hero}${seg}${facts}${pay}${sv}${stat}${st?`<p class="am-st">${st}</p>`:''}
-      <div class="am-fields"><label class="lab">Jumlah beli (RM)${inN(K+'.price',priceV,'Jumlah beli')}</label><label class="lab">Berapa bulan${inN(K+'.months',x.months,'Berapa bulan','0')}</label><label class="lab">Caj sebulan (%)${inN(K+'.rate',x.rate,'Caj sebulan (%)','0')}</label><label class="lab">Mula bulan<input class="in t" type="month" data-k="${K}.start" data-t="d" value="${esc(x.start||ym)}" aria-label="Mula bulan"></label></div></div>`}).join('');
+    const op=window.mmPl||(window.mmPl=new Set());
+    const fields=`<div class="am-top">${inT(K+'.name',x.name,'Nama barang','Nama barang')}${del(P+'.plans',i,x.name||'ansuran')}</div><div class="am-fields"><label class="lab">Jumlah beli (RM)${inN(K+'.price',priceV,'Jumlah beli')}</label><label class="lab">Berapa bulan${inN(K+'.months',x.months,'Berapa bulan','0')}</label><label class="lab">Caj sebulan (%)${inN(K+'.rate',x.rate,'Caj sebulan (%)','0')}</label><label class="lab">Mula bulan<input class="in t" type="month" data-k="${K}.start" data-t="d" value="${esc(x.start||ym)}" aria-label="Mula bulan"></label></div>`;
+    const head2=`<summary class="am2-s"><span class="am2-n" data-notr>${esc(x.name||'Ansuran baru')}</span><b class="am2-a">${c.ok?rm(c.amt):''}</b><span class="am2-m">${c.ok?(c.done?'Langsai 🎉':c.paidN+' / '+c.n+' bulan dibayar'):'Isi butiran'}</span><i class="am2-bar"><i style="width:${c.ok?(c.prog*100).toFixed(1):0}%"></i></i></summary>`;
+    const body=c.ok?`${seg}${facts}${sv}${stat}${!c.done&&st?`<p class="am-st">${st}</p>`:''}${c.done?pay:''}<details class="am2-e" data-pl="${K}e" ${op.has(K+'e')?'open':''}><summary>Ubah</summary>${fields}</details>`:fields;
+    return {done:c.ok&&c.done,h:`<div class="am am2 ${c.ok&&c.done?'fin':''}"><details data-pl="${K}" ${op.has(K)||!c.ok?'open':''}>${head2}<div class="am2-b">${body}</div></details>${c.ok&&!c.done?pay:''}</div>`}}).sort((p,q)=>p.done-q.done).map(o=>o.h).join('');
   const sum=(o.plans||[]).length?`<div class="am-sum"><div><span>Bayar bulan ni</span><b>${T.now>0?rm(T.now):(T.sv>0?'Dah simpan ✓':'Dah bayar ✓')}</b></div><div><span>Baki ansuran</span><b>${rm(T.left)}</b></div></div>`:'';
   const pl=`<section class="panel am-panel"><div class="sec-h">${head('Ansuran')}${add(P+'.plans','Ansuran')}</div>${sum}<div class="list am-list">${cards||'<p class="empty">Tiada ansuran.</p>'}</div></section>`;
   return pl;
@@ -5314,6 +5317,9 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-24-ansuran-padat',d:'2026-12-24',
+  ms:['Tab Bil: kad Ansuran lebih kecil dan moden','Tekan kad untuk tengok butiran, tekan Ubah untuk edit','Ansuran yang dah langsai turun ke bawah'],
+  en:['Bills tab: smaller, more modern instalment cards','Tap a card for details, tap Edit to change it','Paid-off instalments move to the bottom']},
 {id:'2026-12-24-kotak-gaya-komitmen',d:'2026-12-24',
   ms:['Tab Bil: Kotak belanja kini sama gaya dengan senarai Komitmen'],
   en:['Bills tab: spending boxes now match the Commitment list style']},
@@ -6628,7 +6634,22 @@ addEventListener('hashchange',function(){s()});
 :root[data-theme="dark"] .scanbtn .sbs{background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.5) 50%,transparent 64%)}
 :root[data-theme="dark"] .scanbtn .sbi{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.12))!important;border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
 </style>
-<style id="cmh-fit">:root:root:root:root .cmh .cmh-l{flex:1 1 0;min-width:0;container-type:inline-size}:root:root:root:root .cmh .cmh-n{display:block;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;font-size:min(32px,calc(160cqw / var(--n,10)))!important}</style><style id="mm-lockfix">
+<style id="cmh-fit">:root:root:root:root .cmh .cmh-l{flex:1 1 0;min-width:0;container-type:inline-size}:root:root:root:root .cmh .cmh-n{display:block;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;font-size:min(32px,calc(160cqw / var(--n,10)))!important}</style><style id="am2">
+html:root #main .am-panel .am.am2{display:flex;flex-direction:column;gap:10px;padding:14px!important;border-radius:18px!important}
+html:root #main .am-panel .am.am2 summary{list-style:none;cursor:pointer}html:root #main .am-panel .am.am2 summary::-webkit-details-marker{display:none}
+html:root #main .am-panel .am.am2 .am2-s{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+html:root #main .am-panel .am.am2 .am2-n{font-size:15px;font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:root #main .am-panel .am.am2 .am2-a{font-size:18px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+html:root #main .am-panel .am.am2 .am2-m{grid-column:1/-1;font-size:11.5px;color:var(--mute)}html:root #main .am-panel .am.am2 .am2-m::after{content:" ▾"}
+html:root #main .am-panel .am.am2 details[open]>.am2-s .am2-m::after{content:" ▴"}
+html:root #main .am-panel .am.am2 .am2-bar{grid-column:1/-1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+html:root #main .am-panel .am.am2 .am2-bar>i{display:block;height:100%;border-radius:9px;background:var(--mint,#34d399)}
+html:root #main .am-panel .am.am2 .am2-b{display:flex;flex-direction:column;gap:12px;padding-top:14px}
+html:root #main .am-panel .am.am2 .am2-e>summary{font-size:13px;font-weight:700;color:var(--mint,#34d399);padding:6px 0}
+html:root #main .am-panel .am.am2 .am-pay{margin:0!important;min-height:0!important;padding:8px 12px!important;border-radius:12px!important}
+html:root #main .am-panel .am.am2 .am-pay small{display:none}
+html:root #main .am-panel .am.am2.fin{opacity:.7}html:root #main .am-panel .am.am2.fin .am2-bar{display:none}
+</style><style id="mm-lockfix">
 html.mmlock,html.mmlock body{overflow:hidden!important;overscroll-behavior:none!important;height:100%}
 #sheet,#rcp,#set,#rmsheet,#vedit,#wn{overscroll-behavior:contain;touch-action:none}
 #sheet .shc,#rcp .shc,#set .setsheet,#rmsheet .shc,#vedit .shc,#wn .wnc{overscroll-behavior:contain;touch-action:pan-y}
