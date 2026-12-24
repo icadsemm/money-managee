@@ -3214,7 +3214,7 @@ function vKomitmen(C){
       <div class="ix-tile"><span>Item dibayar</span><b>${paid} <em>daripada ${C.k.n}</em></b><div class="ix-mini"><i style="width:${pp}%"></i></div></div>
       <div class="ix-tile"><span>Baki sehari (${C.k.daysLeft} hari)</span><b>${rm(C.k.perDay)}</b></div>
       ${C.k.save>0?`<div class="ix-row"><span>Simpanan</span><div><b>${pc(C.k.saveRatio,1)} pendapatan</b><em>${rm(C.k.save)}</em></div></div>`:''}
-      <div class="ix-row"><span>Komitmen terbesar</span>${C.k.big?`<div><b>${esc(C.k.big.name)}</b><em>${rm(C.k.big.amt)}</em></div>`:'<div><b>-</b></div>'}</div>`})()}
+      <div class="ix-row"><span>Komitmen terbesar</span>${C.k.big?`<div><b data-notr>${esc(C.k.big.name)}</b><em>${rm(C.k.big.amt)}</em></div>`:'<div><b>-</b></div>'}</div>`})()}
     </div>
   </section>
 
@@ -6895,6 +6895,15 @@ sch()})();
 :root:not(#a):not(#b):not(#c):not(#d):not(#e) .panel .cm-inc .list .row.kmi .km-amt span{font-size:11px;font-weight:700;color:var(--mute)}
 :root:not(#a):not(#b):not(#c):not(#d):not(#e) .panel .cm-inc .list .row.kmi .km-amt .in.n{field-sizing:content;width:auto!important;min-width:4ch!important;max-width:11ch;text-align:right!important;font-size:15px!important}
 :root:not(#a):not(#b):not(#c):not(#d):not(#e) .panel .cm-inc .list .row.kmi .btn.x{width:24px!important;min-width:0!important;height:24px!important;min-height:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mute)!important}
+</style>
+<style id="km-armfix">
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .panel :is(.list,.cm-inc .list) .row:is(.km,.kmi) .btn.x[data-armed]{width:auto!important;height:30px!important;min-width:0!important;padding:0 10px!important;border-radius:99px!important;background:#dc2626!important;color:#fff!important;font-size:12px!important;font-weight:800!important;opacity:1!important;white-space:nowrap}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .panel .row:is(.km,.kmi):has(.btn.x[data-armed]){grid-template-columns:24px minmax(0,1fr) auto auto!important}
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) .panel .cm-inc .list .row.kmi:has(.btn.x[data-armed]){grid-template-columns:minmax(0,1fr) auto auto!important}
+</style>
+<style id="armfit">
+:root:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i) body main .btn.x[data-armed]{width:max-content!important;min-width:max-content!important;padding-left:9px!important;padding-right:9px!important;white-space:nowrap;flex:none;justify-self:end}
+body main .acc-h:has(.btn.x[data-armed])>.in{min-width:0!important;width:0!important;flex:1 1 0!important}
 </style>
 <style id="date-focus-fix">
 /* Highlight bahagian tarikh yang fokus: guna warna app (bukan biru sistem) */
