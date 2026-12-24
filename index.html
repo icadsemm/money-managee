@@ -5317,6 +5317,9 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-24-logo-penuh',d:'2026-12-24',
+  ms:['Pecahan aset: logo akaun kini penuh tanpa ruang kosong'],
+  en:['Asset breakdown: account logos now fill their space']},
 {id:'2026-12-24-pecahan-aset-segar',d:'2026-12-24',
   ms:['Pecahan aset direka semula: jumlah besar, satu bar warna dan senarai yang lebih kemas'],
   en:['Asset breakdown redesigned: large total, one colour bar and a cleaner list']},
@@ -6680,6 +6683,9 @@ html:root #main .panel.axd .axd-n{grid-area:n!important;min-width:0;overflow:hid
 html:root #main .panel.axd .axd-p{grid-area:p!important;justify-self:start!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;font-size:11.5px!important;color:var(--mute)!important;display:flex;align-items:center;gap:6px}
 html:root #main .panel.axd .axd-p::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 html:root #main .panel.axd .axd-l li small{grid-area:s!important;justify-self:end;font-size:15px!important;font-weight:800;color:var(--ink)!important;font-variant-numeric:tabular-nums}
+html:root #main .panel.axd .axd-l li .axd-k:has(img){padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:13px!important;overflow:hidden!important}
+html:root #main .panel.axd .axd-l li .axd-k:has(img)::before,html:root #main .panel.axd .axd-l li .axd-k:has(img)::after{display:none!important}
+html:root #main .panel.axd .axd-l li .axd-k img{position:static!important;display:block;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:cover!important;transform:scale(1.04)}
 </style><style id="mm-lockfix">
 html.mmlock,html.mmlock body{overflow:hidden!important;overscroll-behavior:none!important;height:100%}
 #sheet,#rcp,#set,#rmsheet,#vedit,#wn{overscroll-behavior:contain;touch-action:none}
