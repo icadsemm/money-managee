@@ -3203,7 +3203,7 @@ function vKomitmen(C){
         <div><small>Komitmen</small><b data-nk="cm-com">${rm(C.k.commitX)}</b></div>${C.k.save>0?`<div class="svc"><small>Simpanan</small><b data-nk="cm-sav">${rm(C.k.save)}</b></div>`:''}
         <div class="${C.k.unpaid>0?'w':'g'}"><small>Belum bayar</small><b data-nk="cm-unp">${rm(C.k.unpaid)}</b></div>
       </div>
-      <div class="cmh-pay"><span><b data-nk="cm-paid">${rm(C.k.paid)}</b> / <b data-nk="cm-com2">${rm(C.k.commit)}</b></span>${bar(C.k.payProg)}</div>
+      <div class="cmh-pay"><em>Dah bayar</em><span><b data-nk="cm-paid">${rm(C.k.paid)}</b> / <b data-nk="cm-com2">${rm(C.k.commit)}</b></span>${bar(C.k.payProg)}</div>
     </div>
     <div class="cm-inc">
       <div class="cm-inc-h"><span><i aria-hidden="true"></i>Pendapatan</span>${add('komitmen.income','Sumber')}</div>
@@ -5327,9 +5327,15 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
-{id:'2026-12-24-kalendar-tukar-bulan',d:'2026-12-24',
-  ms:['Tarikh kosong hanya papar satu butang Tambah rekod','Tekan tarikh pada kalendar terus buka rekod','Tab Income tak keluar bila browser tak bagi simpan data, dah dibetulkan','Rekod bawah kalendar guna butang Tunjuk semua / Sembunyi, macam di Simpanan','Jumlah dan purata setahun dipapar bawah kalendar','Kad rekod dalam kalendar direka semula, lebih moden','Senarai jumlah bulanan dipindah ke bawah graf','Nama bulan di Income lebih besar, tebal dan dalam huruf besar','Semua tarikh kini dipapar dalam format hari/bulan/tahun','Terjemahan English butang rekod dalam kalendar dibetulkan','Kalendar dan rekod kini ikut target harian bila target rekod kosong','Rekod kosong tak lagi dikira hari rugi dalam kalendar','Butang tukar bulan kembali di Kalendar untung rugi, dengan gaya baru','Jumlah bulan serta bilangan hari untung dan rugi dipaparkan atas kalendar'],
-  en:['Empty dates show just one Add record button','Tapping a calendar date now opens its records','Fixed the Income tab not opening when the browser blocks storage','Records under the calendar now use a Show all / Hide button, like Savings','Yearly total and average shown under the calendar','Fresh new design for the calendar record card','Monthly totals list moved below the chart','Bigger, bolder, all-caps month names on the Income tab','All date fields now show day/month/year','Fixed the English text on the calendar record button','Calendar and records now follow the daily target when a record has none','Empty records no longer count as loss days in the calendar','Month buttons are back on the profit & loss calendar, with a new look','Monthly total and profit/loss day counts now show above the calendar']},
+{id:'2026-12-25-kad-income-cerah',d:'2026-12-25',
+  ms:['Kad Income dalam mod cerah kini lembut dan terang, sama gaya dengan kad Bil'],
+  en:['The Income card in light mode is now soft and bright, matching the Bills card']},
+{id:'2026-12-25-kemasan-kecil',d:'2026-12-25',
+  ms:['Kad Komitmen kini ada label Dah bayar pada bar kemajuan','Kotak Kemaskini terakhir di Simpanan dipanjangkan penuh'],
+  en:['The Commitments progress bar now has a Paid label','The Last updated field in Savings is now full width']},
+{id:'2026-12-25-kalendar-income-baharu',d:'2026-12-25',
+  ms:['Kalendar Income: butang tukar bulan, nama bulan HURUF BESAR, ikut target harian','Tekan tarikh untuk buka rekod; tarikh kosong terus ada butang Tambah rekod','Kad rekod direka semula dan senarai bulanan dipindah ke bawah graf','Tarikh papar hari/bulan/tahun; rekod kosong tak lagi dikira rugi'],
+  en:['Income calendar: month buttons, all-caps month names, follows the daily target','Tap a date to open its records; empty dates show an Add record button','Redesigned record card and monthly list moved below the chart','Dates show day/month/year; empty records no longer count as a loss']},
 {id:'2026-12-24-kotak-graf-fresh',d:'2026-12-24',
   ms:['Kotak graf pendapatan bersih direka semula dengan gaya lebih moden dan segar','Pilihan Harian/Mingguan/Bulanan di atas graf, target di bawah'],
   en:['Net income chart card redesigned with a fresher, modern look','Daily/Weekly/Monthly switch above the chart, target below']},
@@ -6790,7 +6796,7 @@ html:root:not([data-theme="light"]) #main .panel:has(>.att) .att a{background:li
 .iv-cal .cd small{font-size:9.5px;font-weight:800;line-height:1;opacity:.95}
 :root:root:root:root .iv-cal .cal .cd.td::after{bottom:3px}
 .iv-day{font-size:15px;margin:2px 0 8px}
-.ivc-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 8px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 24%,transparent)}
+.ivc-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 8px;padding:5px 0}
 .ivc-nav>b{text-transform:uppercase;font:900 20px var(--display);color:var(--ink);-webkit-text-stroke:.3px currentColor}
 .ivc-nav button{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer;transition:transform .12s}
 .ivc-nav button:active{transform:scale(.9)}
@@ -7312,4 +7318,34 @@ if(b.textContent!==t)b.textContent=t;b.style.left=(parseFloat(c.paddingLeft)+par
 function scan(){document.querySelectorAll('input[type=date]').forEach(function(i){if(!i.parentNode.classList.contains('dmy')){var w=document.createElement('span');w.className='dmy';i.parentNode.insertBefore(w,i);w.appendChild(i);w.appendChild(document.createElement('b'))}paint(i)})}
 ['input','change'].forEach(function(n){document.addEventListener(n,function(e){var t=e.target;if(t&&t.type==='date'&&t.parentNode.classList.contains('dmy'))paint(t)},true)});
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan()})();</script>
+<style>/* Kemasan kecil: rupa asal dikekalkan */
+.cmh .cmh-pay>em{display:block;width:max-content;margin-bottom:-24px;font-style:normal;font-size:12px;font-weight:700;color:var(--mute);line-height:18px}
+label.lab:has(input[data-k="saving.updated"]){max-width:none!important}
+</style>
+<style>/* Mod cerah: kad Income sama gaya dengan kad Bil */
+:root[data-theme="light"]:root:root body .iv-hero.iv-hero.iv-hero{background:linear-gradient(150deg,#C3F0E0,#E6F8F1 55%,#DDEFD6)!important;border:1px solid #9FDFC6!important;color:#0f172a!important;box-shadow:0 14px 28px -20px rgba(5,150,105,.55),inset 0 1px 0 #fff!important}
+:root[data-theme="light"]:root:root body .iv-hero.iv-hero.iv-hero::before,:root[data-theme="light"]:root:root body .iv-hero.iv-hero.iv-hero::after{display:none!important}
+:root[data-theme="light"]:root:root body .iv-hero.iv-hero.iv-hero :is(.iv-mon b,span,small,em,div,b){color:#0f172a!important;-webkit-text-fill-color:currentColor;text-shadow:none!important}
+:root[data-theme="light"]:root:root body .iv-hero.iv-hero.iv-hero .iv-n.iv-n.iv-n{color:#059669!important}
+:root[data-theme="light"]:root:root body .iv-hero.iv-hero.iv-hero.dn .iv-n.iv-n.iv-n{color:#e11d48!important}
+:root[data-theme="light"]:root:root body .iv-hero.iv-hero.iv-hero .iv-mon button{background:#fff!important;color:#047857!important;border:1px solid #9FDFC6!important}
+:root[data-theme="light"]:root:root body .iv-hero.iv-hero.iv-hero :is(span,small){color:#5b6b7c!important}
+@media (prefers-color-scheme:light){
+:root:not([data-theme="dark"]):root:root body .iv-hero.iv-hero.iv-hero{background:linear-gradient(150deg,#C3F0E0,#E6F8F1 55%,#DDEFD6)!important;border:1px solid #9FDFC6!important;color:#0f172a!important;box-shadow:0 14px 28px -20px rgba(5,150,105,.55),inset 0 1px 0 #fff!important}
+:root:not([data-theme="dark"]):root:root body .iv-hero.iv-hero.iv-hero::before,:root:not([data-theme="dark"]):root:root body .iv-hero.iv-hero.iv-hero::after{display:none!important}
+:root:not([data-theme="dark"]):root:root body .iv-hero.iv-hero.iv-hero :is(.iv-mon b,span,small,em,div,b){color:#0f172a!important;-webkit-text-fill-color:currentColor;text-shadow:none!important}
+:root:not([data-theme="dark"]):root:root body .iv-hero.iv-hero.iv-hero .iv-n.iv-n.iv-n{color:#059669!important}
+:root:not([data-theme="dark"]):root:root body .iv-hero.iv-hero.iv-hero.dn .iv-n.iv-n.iv-n{color:#e11d48!important}
+:root:not([data-theme="dark"]):root:root body .iv-hero.iv-hero.iv-hero .iv-mon button{background:#fff!important;color:#047857!important;border:1px solid #9FDFC6!important}
+:root:not([data-theme="dark"]):root:root body .iv-hero.iv-hero.iv-hero :is(span,small){color:#5b6b7c!important}
+}
+:root[data-theme="light"]:root:root body .iv-hero.iv-hero.iv-hero .iv-io>div{background:rgba(255,255,255,.65)!important;border:1px solid #B5E6D3!important}
+:root[data-theme="light"]:root:root body .iv-hero.iv-hero.iv-hero .iv-io .u.u span{color:#047857!important}
+:root[data-theme="light"]:root:root body .iv-hero.iv-hero.iv-hero .iv-io .l.l span{color:#be123c!important}
+@media (prefers-color-scheme:light){
+:root:not([data-theme="dark"]):root:root body .iv-hero.iv-hero.iv-hero .iv-io>div{background:rgba(255,255,255,.65)!important;border:1px solid #B5E6D3!important}
+:root:not([data-theme="dark"]):root:root body .iv-hero.iv-hero.iv-hero .iv-io .u.u span{color:#047857!important}
+:root:not([data-theme="dark"]):root:root body .iv-hero.iv-hero.iv-hero .iv-io .l.l span{color:#be123c!important}
+}
+</style>
 </body></html>
