@@ -1053,6 +1053,13 @@ html:not([data-theme="light"]):root:root:root:root:root:root:root:root:root:root
 @keyframes hxGlow{50%{opacity:.55}}
 @keyframes hxFloat{50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){html:root:root:root:root:root:root:root:root:root:root:root:root .hxh.sv .hxsky::before,html:root:root:root:root:root:root:root:root:root:root:root:root .hxh.sv .hxsky::after{animation:none!important}}
+/* Meteor lalu pada kad Terkumpul */
+html:root:root:root:root:root:root:root:root:root:root:root:root .hxh.sv .hxsky .mtr{position:absolute;left:48%;top:14%;width:58px;height:2px;border-radius:2px;opacity:0;background:linear-gradient(270deg,#f08a12,rgba(224,165,38,.6) 35%,transparent);animation:mtrFly 5s linear infinite}
+html:root:root:root:root:root:root:root:root:root:root:root:root .hxh.sv .hxsky .mtr::before{content:'';position:absolute;right:-2px;top:-2px;width:6px;height:6px;border-radius:50%;background:#ffb627;box-shadow:0 0 8px 2px rgba(255,160,30,.7)}
+html:root:root:root:root:root:root:root:root:root:root:root:root .hxh.sv .hxsky .mtr:nth-child(2){left:62%;top:4%;width:44px;animation-delay:1.7s}
+html:root:root:root:root:root:root:root:root:root:root:root:root .hxh.sv .hxsky .mtr:nth-child(3){left:36%;top:2%;width:36px;animation-delay:3.3s}
+@keyframes mtrFly{0%{opacity:0;transform:rotate(32deg) translateX(-30px)}4%{opacity:1}18%{opacity:1}26%,100%{opacity:0;transform:rotate(32deg) translateX(130px)}}
+@media (prefers-reduced-motion:reduce){html:root:root:root:root:root:root:root:root:root:root:root:root .hxh.sv .hxsky .mtr{display:none}}
 @keyframes svRise{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.svr.anim .svr-b{animation:none}}
 </style>
@@ -3222,7 +3229,7 @@ function vSimpanan(C){
   <section class="panel">
     ${head('Target simpanan','Kiraan ikut purata simpanan bulanan.')}
     <div class="hxh sv">
-      <span class="hxsky" aria-hidden="true"></span>
+      <span class="hxsky" aria-hidden="true"><span class="mtr"></span><span class="mtr"></span><span class="mtr"></span></span>
       <div class="hx-top"><div class="hx-l"><span class="hx-k">Terkumpul</span><b class="hx-n" data-nk="sv-cur">${rm(C.nilai)}</b><small>daripada ${rm(s.target||0,0)}</small></div><span class="hx-badge">${pc(C.prog,1)}</span></div>
       <div class="sv-track" role="img" aria-label="${pc(C.prog,1)}"><i style="width:${(C.prog*100).toFixed(1)}%"></i><em style="left:${(C.prog*100).toFixed(1)}%">🚀</em><u>🎯</u></div>
     </div>
@@ -3733,14 +3740,14 @@ function vBelanja(C){
     ${catsHtml()}
     <div class="bx">
       <div class="bx-main ${over?'over':''}">
-        <div class="bx-l"><span class="bx-k">Hari dipilih</span><b class="bx-n" data-nk="bl-sel">${rm(sel)}</b>${bud>0?`<span class="bx-pill">${over?'Lebih '+rm(sel-bud):'Baki '+rm(bud-sel)}</span>`:`<span class="bx-pill mute">Tetapkan bajet harian</span>`}</div>
-        ${bud>0?`<div class="bx-ring" style="--p:${Math.round(clamp(sel/bud)*100)}" role="img" aria-label="${pc(sel/bud)}"><div><b>${Math.round((sel/bud)*100)}<i>%</i></b><small>Bajet guna</small></div></div>`:''}
+        <span class="bx-sky${bud>0?' ring':''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>🍜</span></span><div class="bx-track" aria-hidden="true"><i style="width:${(bud>0?clamp(sel/bud)*100:0).toFixed(1)}%"></i><em style="left:${(bud>0?clamp(sel/bud)*100:0).toFixed(1)}%">🍔</em><u>🍽️</u></div><div class="bx-l"><span class="bx-k">Hari dipilih</span><b class="bx-n" data-nk="bl-sel">${rm(sel)}</b>${bud>0?`<span class="bx-pill">${over?'Lebih '+rm(sel-bud):'Baki '+rm(bud-sel)}</span>`:`<span class="bx-pill mute">Tetapkan bajet harian</span>`}</div>
+        ${bud>0?`<span class="bx-badge">${Math.round((sel/bud)*100)}%</span>`:''}
       </div>
       <div class="bx-chips">
         <div class="bx-in"><small>Bajet harian</small>${inN('belanja.budget',b.budget,'Bajet harian (RM)','RM 0')}</div>
         <div><small>Bulan ni</small><b data-nk="bl-tot">${rm(tot)}</b></div>
       </div>
-      ${bud>0?`${bar(clamp(sel/bud),over?'bad':'')}`:''}
+      
     </div>
   </section>
   <section class="panel" id="blPanel">
@@ -6336,6 +6343,30 @@ html.mm-bg .hstars *,html.mm-bg .voicebtn,html.mm-bg .voicebtn::after,html.mm-bg
 :root:not([data-theme="light"]):root:root:root:root:root:root:root:root .bx-main.over{background:radial-gradient(90% 120% at 100% 0%,rgba(244,63,94,.26),transparent 62%),linear-gradient(160deg,#2a0f16,#14070b) padding-box,linear-gradient(140deg,rgba(244,63,94,.6),rgba(246,215,123,.25) 50%,rgba(244,63,94,.35)) border-box!important}
 :root[data-theme="light"]:root:root:root:root:root:root:root:root .bx-main.over{background:radial-gradient(90% 120% at 100% 0%,rgba(225,29,72,.18),transparent 62%),linear-gradient(160deg,#fff5f6,#fde0e4) padding-box,linear-gradient(140deg,rgba(225,29,72,.55),rgba(201,162,39,.35) 50%,rgba(225,29,72,.4)) border-box!important}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]):root:root:root:root:root:root:root:root .bx-main.over{background:radial-gradient(90% 120% at 100% 0%,rgba(225,29,72,.18),transparent 62%),linear-gradient(160deg,#fff5f6,#fde0e4) padding-box,linear-gradient(140deg,rgba(225,29,72,.55),rgba(201,162,39,.35) 50%,rgba(225,29,72,.4)) border-box!important}}
+/* Hari dipilih: gaya kad Terkumpul bertema makanan */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main{position:relative;overflow:hidden;isolation:isolate;padding-bottom:40px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky{transform:none!important;rotate:none!important;-webkit-mask:none!important;mask:none!important;background:none!important;border-radius:0!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;margin:0!important;z-index:-1;pointer-events:none}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky i{position:absolute;background:#e0a526;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:bxTw 2.6s ease-in-out infinite}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span{position:absolute;right:16px;top:26%;font:40px/1 'AppleEmoji',sans-serif;animation:bxFloat 3s ease-in-out infinite}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky.ring span{right:36%;font-size:30px}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track{position:absolute;left:14px;right:42px;bottom:16px;height:9px;border-radius:9px;background:rgba(16,185,129,.2)}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#e11d2e,#ff9f1c)}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track em,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track u{position:absolute;top:50%;translate:-50% -50%;font:24px/1 'AppleEmoji',sans-serif;font-style:normal;text-decoration:none}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track em{animation:bxBob 1.2s ease-in-out infinite}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track u{left:calc(100% + 18px);font-size:20px}
+@keyframes bxTw{50%{opacity:.2}}
+@keyframes bxFloat{50%{transform:translateY(-5px)}}
+@keyframes bxBob{50%{transform:translateY(-3px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky i,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track em{animation:none}}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky i:nth-of-type(1){left:46%;top:14%;width:13px;height:13px;animation-delay:-0.37s}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky i:nth-of-type(2){left:62%;top:30%;width:8px;height:8px;animation-delay:-0.74s}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky i:nth-of-type(3){left:70%;top:10%;width:9px;height:9px;animation-delay:-1.11s}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky i:nth-of-type(4){left:56%;top:52%;width:7px;height:7px;animation-delay:-1.48s}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky i:nth-of-type(5){left:72%;top:54%;width:7px;height:7px;animation-delay:-1.85s}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky i:nth-of-type(6){left:76%;top:10%;width:10px;height:10px;animation-delay:-2.22s}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky i:nth-of-type(7){left:94%;top:58%;width:9px;height:9px;animation-delay:-2.59s}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-badge{position:absolute;right:14px;top:14px;padding:4px 11px;border-radius:99px;font-weight:700;font-size:13px;color:#059669;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.35)}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky.ring span{right:20px;top:44%;font-size:38px}
 /* Kategori: chip lembut */
 :root:not([data-theme="light"]):root:root:root:root:root:root:root:root .cats .cat{background:color-mix(in srgb,var(--mint) 8%,transparent)!important;border:1px solid color-mix(in srgb,var(--mint) 20%,transparent)!important;box-shadow:none!important}
 :root[data-theme="light"]:root:root:root:root:root:root:root:root .cats .cat{background:color-mix(in srgb,var(--accent) 8%,transparent)!important;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)!important;box-shadow:none!important}
