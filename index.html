@@ -3740,7 +3740,7 @@ function vBelanja(C){
     ${catsHtml()}
     <div class="bx">
       <div class="bx-main ${over?'over':''}">
-        <span class="bx-sky${bud>0?' ring':''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>🍜</span></span><div class="bx-track" aria-hidden="true"><i style="width:${(bud>0?clamp(sel/bud)*100:0).toFixed(1)}%"></i><em style="left:${(bud>0?clamp(sel/bud)*100:0).toFixed(1)}%">🍔</em><u>🍽️</u></div><div class="bx-l"><span class="bx-k">Hari dipilih</span><b class="bx-n" data-nk="bl-sel">${rm(sel)}</b>${bud>0?`<span class="bx-pill">${over?'Lebih '+rm(sel-bud):'Baki '+rm(bud-sel)}</span>`:`<span class="bx-pill mute">Tetapkan bajet harian</span>`}</div>
+        <span class="bx-sky${bud>0?' ring':''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>🍜</span><b>🥤</b><b>🍩</b><b>🍟</b></span><div class="bx-track" aria-hidden="true"><i style="width:${(bud>0?clamp(sel/bud)*100:0).toFixed(1)}%"></i><em style="left:${(bud>0?clamp(sel/bud)*100:0).toFixed(1)}%">🍗</em></div><div class="bx-l"><span class="bx-k">Hari dipilih</span><b class="bx-n" data-nk="bl-sel">${rm(sel)}</b>${bud>0?`<span class="bx-pill">${over?'Lebih '+rm(sel-bud):'Baki '+rm(bud-sel)}</span>`:`<span class="bx-pill mute">Tetapkan bajet harian</span>`}</div>
         ${bud>0?`<span class="bx-badge">${Math.round((sel/bud)*100)}%</span>`:''}
       </div>
       <div class="bx-chips">
@@ -5427,6 +5427,33 @@ document.addEventListener('click',function(e){
    FOR WHOEVER EDITS THIS APP: on every change add ONE new entry at the TOP of CHANGELOG (unique id, date, short ms + en bullets). */
 (function(){
 var CHANGELOG=[
+{id:'2026-12-26-donut-pusing',d:'2026-12-26',
+  ms:['Donut pada kad Hari dipilih kini berpusing dan dinaikkan sikit supaya tak bertindih dengan ayam goreng'],
+  en:['The donut on the Selected day card now spins and sits a bit higher so it no longer overlaps the fried chicken']},
+{id:'2026-12-26-atas-bawah',d:'2026-12-26',
+  ms:['Air, donut dan kentang goreng disusun selang-seli atas dan bawah'],
+  en:['Drink, donut and fries are now staggered high and low']},
+{id:'2026-12-26-susun-sebaris',d:'2026-12-26',
+  ms:['Air, donut dan kentang goreng disusun sebaris sebelah mi dan beralun satu demi satu'],
+  en:['Drink, donut and fries now sit in one row beside the noodles and bob in turn']},
+{id:'2026-12-26-mi-berasap',d:'2026-12-26',
+  ms:['Mi pada kad Hari dipilih kini lebih besar, bercahaya, berasap dan bergoyang'],
+  en:['The noodles on the Selected day card are now bigger, glowing, steaming and swaying']},
+{id:'2026-12-26-kentang-goreng',d:'2026-12-26',
+  ms:['Nasi pada kad Hari dipilih ditukar jadi kentang goreng'],
+  en:['The rice on the Selected day card is now fries']},
+{id:'2026-12-26-gaya-makanan',d:'2026-12-26',
+  ms:['Donut, air dan nasi diselerakkan dengan gaya berbeza: air bergoyang, donut berpusing, nasi melompat'],
+  en:['Donut, drink and rice spread out with their own motion: the drink sways, the donut spins, the rice hops']},
+{id:'2026-12-26-donut-air-nasi',d:'2026-12-26',
+  ms:['Donut, air dan nasi terapung ditambah pada kad Hari dipilih'],
+  en:['Floating donut, drink and rice added to the Selected day card']},
+{id:'2026-12-26-buang-pinggan',d:'2026-12-26',
+  ms:['Ikon pinggan di hujung bar Hari dipilih dibuang'],
+  en:['Removed the plate icon at the end of the Selected day bar']},
+{id:'2026-12-26-ayam-goreng',d:'2026-12-26',
+  ms:['Bar Hari dipilih kini hijau ikut tema (merah bila lebih bajet)','Burger pada bar ditukar jadi ayam goreng','Tulisan peratus dalam bulatan kecil lebih terang','Ayam goreng tak lagi hilang bila bajet penuh'],
+  en:['The Selected day bar is now green to match the theme (red when over budget)','The burger on the bar is now fried chicken','The percentage badge is easier to read','The fried chicken no longer disappears when the budget is used up']},
 {id:'2026-12-26-buang-orbit',d:'2026-12-26',
   ms:['Garisan orbit putus-putus pada kad Terkumpul dibuang'],
   en:['Removed the dashed orbit line on the Saved card']},
@@ -6350,7 +6377,7 @@ html.mm-bg .hstars *,html.mm-bg .voicebtn,html.mm-bg .voicebtn::after,html.mm-bg
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span{position:absolute;right:16px;top:26%;font:40px/1 'AppleEmoji',sans-serif;animation:bxFloat 3s ease-in-out infinite}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky.ring span{right:36%;font-size:30px}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track{position:absolute;left:14px;right:42px;bottom:16px;height:9px;border-radius:9px;background:rgba(16,185,129,.2)}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#e11d2e,#ff9f1c)}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#10B981,#6EE7B7 70%,#F6D77B);box-shadow:0 0 10px rgba(52,211,153,.5)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track em,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track u{position:absolute;top:50%;translate:-50% -50%;font:24px/1 'AppleEmoji',sans-serif;font-style:normal;text-decoration:none}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track em{animation:bxBob 1.2s ease-in-out infinite}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track u{left:calc(100% + 18px);font-size:20px}
@@ -6367,6 +6394,27 @@ html.mm-bg .hstars *,html.mm-bg .voicebtn,html.mm-bg .voicebtn::after,html.mm-bg
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky i:nth-of-type(7){left:94%;top:58%;width:9px;height:9px;animation-delay:-2.59s}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-badge{position:absolute;right:14px;top:14px;padding:4px 11px;border-radius:99px;font-weight:700;font-size:13px;color:#059669;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.35)}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky.ring span{right:20px;top:44%;font-size:38px}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track em,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-track u{width:max-content;white-space:nowrap}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main.over .bx-track i{background:linear-gradient(90deg,#f43f5e,#e11d48);box-shadow:0 0 10px rgba(244,63,94,.5)}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-badge{font-size:14px;font-weight:800}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main:not(.over) .bx-badge{color:#ecfff7;background:#0b6b4b;border-color:#6EE7B7}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main.over .bx-badge{color:#fff;background:#be123c;border-color:#fda4af}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="light"] .bx-main:not(.over) .bx-badge{color:#065f46;background:#d1fae5;border-color:#059669}
+@media (prefers-color-scheme:light){:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .bx-main:not(.over) .bx-badge{color:#065f46;background:#d1fae5;border-color:#059669}}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky b{position:absolute;font:400 27px/1 'AppleEmoji',sans-serif;width:max-content;animation:bxFloat 3s ease-in-out infinite}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky b:nth-of-type(1){left:45%;top:8%;font-size:28px;rotate:-14deg;animation:bxWave 2.4s ease-in-out 0s infinite}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky b:nth-of-type(2){left:55%;top:40%;font-size:28px;animation:bxSpin 4s linear infinite}
+@keyframes bxSpin{to{transform:rotate(360deg)}}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky b:nth-of-type(3){left:65%;top:11%;font-size:28px;rotate:14deg;animation:bxWave 2.4s ease-in-out 1s infinite}
+@keyframes bxWave{30%{transform:translateY(-7px)}60%{transform:none}}
+@media (prefers-reduced-motion:reduce){:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky b{animation:none}}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky.ring span,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span{font-size:44px;right:18px;top:36%;filter:drop-shadow(0 0 10px rgba(246,190,60,.75));animation:bxServe 2.2s ease-in-out infinite}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span::before,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span::after{content:"";position:absolute;bottom:88%;width:5px;height:18px;border-radius:50%;border-left:3px solid rgba(160,190,180,.85);opacity:0;animation:bxSteam 2s ease-out infinite}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span::before{left:28%}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span::after{left:52%;animation-delay:-1s}
+@keyframes bxServe{25%{transform:rotate(-7deg)}50%{transform:translateY(-4px) scale(1.07)}75%{transform:rotate(7deg)}}
+@keyframes bxSteam{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translate(4px,-12px)}}
+@media (prefers-reduced-motion:reduce){:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky.ring span,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span::before,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bx-main .bx-sky span::after{animation:none}}
 /* Kategori: chip lembut */
 :root:not([data-theme="light"]):root:root:root:root:root:root:root:root .cats .cat{background:color-mix(in srgb,var(--mint) 8%,transparent)!important;border:1px solid color-mix(in srgb,var(--mint) 20%,transparent)!important;box-shadow:none!important}
 :root[data-theme="light"]:root:root:root:root:root:root:root:root .cats .cat{background:color-mix(in srgb,var(--accent) 8%,transparent)!important;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)!important;box-shadow:none!important}
